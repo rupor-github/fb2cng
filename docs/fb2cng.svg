@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="144" viewBox="8 56 240 144"
+     role="img" aria-labelledby="title desc">
+  <title id="title">FB2CNG book converter</title>
+  <desc id="desc">An open blue book labeled FB2 becomes overlapping teal digital pages through a right-pointing arrow.</desc>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <!-- Open book: a shared spine and gently curved pages. -->
+    <path d="M14 82V182C33 178 49 183 63 194C77 183 93 178 112 182V82"
+          fill="#dbeafe" stroke="#3b82f6"/>
+    <path d="M63 86C49 75 33 70 14 74V172C33 168 49 173 63 184C77 173 93 168 112 172V74C93 70 77 75 63 86Z"
+          fill="#eff6ff" stroke="#3b82f6"/>
+    <path d="M63 86V105M63 151V184" fill="none" stroke="#3b82f6"/>
+    <g fill="none" stroke="#60a5fa" stroke-width="4">
+      <path d="M28 96C36 96 43 98 50 102M28 153C36 153 43 155 50 159"/>
+      <path d="M76 102C83 98 90 96 98 96M76 159C83 155 90 153 98 153"/>
+    </g>
+    <!-- FB2 lettering drawn as paths for consistent rendering without fonts. -->
+    <g fill="none" stroke="#1e40af" stroke-width="5.5">
+      <path d="M29 141V115H45M29 127H41"/>
+      <path d="M54 141V115H63C73 115 73 127 63 127H54M63 127C74 127 74 141 63 141H54"/>
+      <path d="M81 120C82 117 85 115 89 115C97 115 100 122 94 128L81 141H98"/>
+    </g>
+    <!-- One-way conversion, rather than a synchronization symbol. -->
+    <path d="M126 132H148M139 122L149 132L139 142"
+          fill="none" stroke="#3b82f6"/>
+    <!-- Multiple output pages, without vendor-specific branding. -->
+    <rect x="178" y="62" width="64" height="116" rx="10"
+          fill="#ccfbf1" stroke="#0d9488"/>
+    <path d="M172 78H208L228 98V184A10 10 0 0 1 218 194H172A10 10 0 0 1 162 184V88A10 10 0 0 1 172 78Z"
+          fill="#f0fdfa" stroke="#0d9488"/>
+    <path d="M208 78V98H228" fill="#ccfbf1" stroke="#0d9488"/>
+    <path d="M177 120H212M177 138H212M177 156H202"
+          fill="none" stroke="#0d9488" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 ﻿<table>
 <tr>
-<td width="96" valign="middle"><img src="docs/books.svg" width="96" alt="fb2cng"/></td>
+<td width="144" valign="middle"><img src="docs/fb2cng.svg" width="144" alt="fb2cng"/></td>
 <td valign="middle"><h1>Converter of FB2 files to EPUB2/3, KEPUB/KEPUB3, AZW3, AZW8/KFX, PDF, TXT/MD</h1></td>
 </tr>
 </table>
