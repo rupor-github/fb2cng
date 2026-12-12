@@ -1,7 +1,5 @@
 // Copyright 2017 The oksvg Authors. All rights reserved.
 // created: 2/12/2017 by S.R.Wiley
-//
-// utils.go implements translation of an SVG2.0 path into a rasterx Path.
 
 package oksvg
 
@@ -17,15 +15,58 @@ import (
 	"github.com/srwiley/rasterx"
 )
 
-// IconCursor is used while parsing SVG files.
-type IconCursor struct {
-	PathCursor
-	icon                                                 *SvgIcon
-	StyleStack                                           []PathStyle
-	grad                                                 *rasterx.Gradient
-	inTitleText, inDescText, inGrad, inDefs, inDefsStyle bool
-	currentDef                                           []definition
-}
+type (
+	// state saves parsing state information
+	state struct {
+		name                   string // element name of the state
+		style                  PathStyle
+		attr                   []xml.Attr // Stored for some tags
+		text                   string     // Text accumulates here
+		textPath               *textPath  // Set by a <textPath> ancestor
+		inGrad, inDefs, inText bool
+		// savedViewBox holds the ViewBox a nested <svg> element replaced,
+		// restored when the element's state is popped, so the parent's
+		// viewport is in effect again after </svg>. Only the svg draw
+		// function sets it.
+		savedViewBox    struct{ X, Y, W, H float64 }
+		hasSavedViewBox bool
+	}
+
+	// textPath holds the geometry and layout attributes of a <textPath> element.
+	// spacing is accepted but has no effect: auto is treated as exact.
+	textPath struct {
+		d, href, side, method, lengthAdjust string
+		startOffset, textLength             float64
+		percent, hasTextLength              bool
+	}
+
+	// definition is used to store XML-tags of SVG source definitions data.
+	definition struct {
+		ID, Tag string
+		Attrs   []xml.Attr
+	}
+
+	// IconCursor is used while parsing SVG files.
+	IconCursor struct {
+		PathCursor
+		icon         *SvgIcon
+		states       []state
+		grad         *rasterx.Gradient
+		fonts        []Ttx
+		textX, textY float64 // current text pen position
+		currentDef   []definition
+		// activeUses is the set of href ids whose <use> expansion is in progress.
+		activeUses map[string]bool
+		// useExpansions counts <use> expansions in this parse, so a
+		// non-cyclic expansion bomb hits a bound instead of exhausting
+		// memory or time.
+		useExpansions int
+		// rootSvgSeen marks that the document's root <svg> element has been
+		// processed, so a later <svg> element is a nested viewport rather
+		// than another root.
+		rootSvgSeen bool
+	}
+)
 
 // ReadGradURL reads an SVG format gradient url
 // Since the context of the gradient can affect the colors
@@ -45,7 +86,7 @@ func (c *IconCursor) ReadGradURL(v string, defaultColor interface{}) (grad raste
 	return
 }
 
-// ReadGradAttr reads an SVG gradient attribute
+// ReadGradAttr reads an SVG gradient attribute.
 func (c *IconCursor) ReadGradAttr(attr xml.Attr) (err error) {
 	switch attr.Name.Local {
 	case "gradientTransform":
@@ -70,10 +111,10 @@ func (c *IconCursor) ReadGradAttr(attr xml.Attr) (err error) {
 	return
 }
 
-// PushStyle parses the style element, and push it on the style stack. Only color and opacity are supported
+// PushState parses the style element, and push it on the style stack. Only color and opacity are supported
 // for fill. Note that this parses both the contents of a style attribute plus
 // direct fill and opacity attributes.
-func (c *IconCursor) PushStyle(attrs []xml.Attr) error {
+func (c *IconCursor) PushState(name string, attrs []xml.Attr) error {
 	var pairs []string
 	className := ""
 	for _, attr := range attrs {
@@ -86,44 +127,60 @@ func (c *IconCursor) PushStyle(attrs []xml.Attr) error {
 			pairs = append(pairs, attr.Name.Local+":"+attr.Value)
 		}
 	}
-	// Make a copy of the top style
-	curStyle := c.StyleStack[len(c.StyleStack)-1]
+	// Make a copy of the top state
+	state := c.states[len(c.states)-1]
+	state.text = "" // Text does not pass though to the new item
+	state.name = name
+	// A saved ViewBox belongs to the element that replaced it, so it must
+	// not be inherited by its children.
+	state.hasSavedViewBox = false
 	for _, pair := range pairs {
 		kv := strings.Split(pair, ":")
 		if len(kv) >= 2 {
 			k := strings.ToLower(kv[0])
 			k = strings.TrimSpace(k)
 			v := strings.TrimSpace(kv[1])
-			err := c.readStyleAttr(&curStyle, k, v)
+			err := c.readStyleAttr(&(state.style), k, v)
 			if err != nil {
 				return err
 			}
 		}
 	}
-	c.adaptClasses(&curStyle, className)
-	c.StyleStack = append(c.StyleStack, curStyle) // Push style onto stack
+	c.adaptClasses(&(state.style), className)
+	c.states = append(c.states, state) // Push style onto stack
 	return nil
+}
+
+// popState pops the top state, restoring the ViewBox a nested <svg> element
+// saved in it, so the parent's viewport is in effect again after </svg>.
+func (c *IconCursor) popState() {
+	if st := c.states[len(c.states)-1]; st.hasSavedViewBox {
+		c.icon.ViewBox = st.savedViewBox
+	}
+	c.states = c.states[:len(c.states)-1]
 }
 
 func (c *IconCursor) readTransformAttr(m1 rasterx.Matrix2D, k string) (rasterx.Matrix2D, error) {
 	ln := len(c.points)
 	switch k {
 	case "rotate":
-		if ln == 1 {
+		switch ln {
+		case 1:
 			m1 = m1.Rotate(c.points[0] * math.Pi / 180)
-		} else if ln == 3 {
+		case 3:
 			m1 = m1.Translate(c.points[1], c.points[2]).
 				Rotate(c.points[0]*math.Pi/180).
 				Translate(-c.points[1], -c.points[2])
-		} else {
+		default:
 			return m1, errParamMismatch
 		}
 	case "translate":
-		if ln == 1 {
+		switch ln {
+		case 1:
 			m1 = m1.Translate(c.points[0], 0)
-		} else if ln == 2 {
+		case 2:
 			m1 = m1.Translate(c.points[0], c.points[1])
-		} else {
+		default:
 			return m1, errParamMismatch
 		}
 	case "skewx":
@@ -139,11 +196,12 @@ func (c *IconCursor) readTransformAttr(m1 rasterx.Matrix2D, k string) (rasterx.M
 			return m1, errParamMismatch
 		}
 	case "scale":
-		if ln == 1 {
-			m1 = m1.Scale(c.points[0], 0)
-		} else if ln == 2 {
+		switch ln {
+		case 1:
+			m1 = m1.Scale(c.points[0], c.points[0])
+		case 2:
 			m1 = m1.Scale(c.points[0], c.points[1])
-		} else {
+		default:
 			return m1, errParamMismatch
 		}
 	case "matrix":
@@ -166,7 +224,7 @@ func (c *IconCursor) readTransformAttr(m1 rasterx.Matrix2D, k string) (rasterx.M
 
 func (c *IconCursor) parseTransform(v string) (rasterx.Matrix2D, error) {
 	ts := strings.Split(v, ")")
-	m1 := c.StyleStack[len(c.StyleStack)-1].mAdder.M
+	m1 := c.states[len(c.states)-1].style.mAdder.M
 	for _, t := range ts {
 		t = strings.TrimSpace(t)
 		if len(t) == 0 {
@@ -176,11 +234,18 @@ func (c *IconCursor) parseTransform(v string) (rasterx.Matrix2D, error) {
 		if len(d) != 2 || len(d[1]) < 1 {
 			return m1, errParamMismatch // badly formed transformation
 		}
-		err := c.GetPoints(d[1])
+		name := strings.ToLower(strings.TrimSpace(d[0]))
+		args := d[1]
+		if name == "translate" {
+			// A translate percentage takes the viewport width for x and its
+			// height for y; the other functions take numbers only.
+			args = resolvePercentList(args, c.icon.ViewBox.W, c.icon.ViewBox.H)
+		}
+		err := c.GetPoints(args)
 		if err != nil {
 			return m1, err
 		}
-		m1, err = c.readTransformAttr(m1, strings.ToLower(strings.TrimSpace(d[0])))
+		m1, err = c.readTransformAttr(m1, name)
 		if err != nil {
 			return m1, err
 		}
@@ -196,9 +261,18 @@ func (c *IconCursor) readStyleAttr(curStyle *PathStyle, k, v string) error {
 			curStyle.fillerColor = gradient
 			break
 		}
-		var err error
-		curStyle.fillerColor, err = ParseSVGColor(v)
-		return err
+		col, err := ParseSVGColor(v)
+		if err != nil {
+			return err
+		}
+		curStyle.fillerColor = col
+	case "fill-rule":
+		switch v {
+		case "nonzero":
+			curStyle.UseNonZeroWinding = true
+		case "evenodd":
+			curStyle.UseNonZeroWinding = false
+		}
 	case "stroke":
 		gradient, ok := c.ReadGradURL(v, curStyle.linerColor)
 		if ok {
@@ -273,33 +347,34 @@ func (c *IconCursor) readStyleAttr(curStyle *PathStyle, k, v string) error {
 		}
 		curStyle.MiterLimit = mLimit
 	case "stroke-width":
-		width, err := parseFloat(v, 64)
+		// A percentage is a fraction of the viewport diagonal, not of either
+		// of its sides.
+		width, err := resolveDiagonalLength(v, c.icon.ViewBox.W, c.icon.ViewBox.H)
 		if err != nil {
 			return err
 		}
 		curStyle.LineWidth = width
 	case "stroke-dashoffset":
-		dashOffset, err := parseFloat(v, 64)
+		// A percentage takes the viewport diagonal, as stroke-width does.
+		dashOffset, err := resolveDiagonalLength(v, c.icon.ViewBox.W, c.icon.ViewBox.H)
 		if err != nil {
 			return err
 		}
 		curStyle.DashOffset = dashOffset
 	case "stroke-dasharray":
 		if v != "none" {
-			dashes := splitOnCommaOrSpace(v)
-			dList := make([]float64, len(dashes))
-			for i, dstr := range dashes {
-				d, err := parseFloat(strings.TrimSpace(dstr), 64)
-				if err != nil {
-					return err
-				}
-				dList[i] = d
+			// Every entry of the pattern takes the same diagonal reference.
+			dList, err := resolveDiagonalList(v, c.icon.ViewBox.W, c.icon.ViewBox.H)
+			if err != nil {
+				return err
 			}
 			curStyle.Dash = dList
 			break
 		}
 	case "opacity", "stroke-opacity", "fill-opacity":
-		op, err := parseFloat(v, 64)
+		// A percentage is a fraction of full opacity, so it resolves the same
+		// way on any viewport.
+		op, err := resolveOpacity(v)
 		if err != nil {
 			return err
 		}
@@ -308,6 +383,22 @@ func (c *IconCursor) readStyleAttr(curStyle *PathStyle, k, v string) error {
 		}
 		if k != "fill-opacity" {
 			curStyle.LineOpacity *= op
+		}
+	case "font-name":
+		curStyle.fontIndex = 0
+		for i, f := range c.fonts {
+			if f.Name == v {
+				curStyle.fontIndex = i
+				break
+			}
+		}
+	case "color":
+		col, err := ParseSVGColor(v)
+		if err != nil {
+			return err
+		}
+		if col != nil {
+			curStyle.currentColor = col
 		}
 	case "transform":
 		m, err := c.parseTransform(v)
@@ -319,12 +410,21 @@ func (c *IconCursor) readStyleAttr(curStyle *PathStyle, k, v string) error {
 	return nil
 }
 
+// parseStopColor parses a stop-color value, resolving currentColor to the
+// inherited color property.
+func (c *IconCursor) parseStopColor(v string) (color.Color, error) {
+	if strings.EqualFold(strings.TrimSpace(v), "currentColor") {
+		return c.states[len(c.states)-1].style.currentColor, nil
+	}
+	return ParseSVGColor(v)
+}
+
 func (c *IconCursor) readStartElement(se xml.StartElement) (err error) {
 	var skipDef bool
-	if se.Name.Local == "radialGradient" || se.Name.Local == "linearGradient" || c.inGrad {
+	if se.Name.Local == "radialGradient" || se.Name.Local == "linearGradient" || c.states[len(c.states)-1].inGrad {
 		skipDef = true
 	}
-	if c.inDefs && !skipDef {
+	if c.states[len(c.states)-1].inDefs && !skipDef {
 		ID := ""
 		for _, attr := range se.Attr {
 			if attr.Name.Local == "id" {
@@ -354,7 +454,7 @@ func (c *IconCursor) readStartElement(se xml.StartElement) (err error) {
 	if err != nil {
 		e := fmt.Sprintf("error during processing svg element %s: %s", se.Name.Local, err.Error())
 		if c.returnError(e) {
-			err = errors.New(e)
+			return errors.New(e)
 		}
 		err = nil
 	}
@@ -364,7 +464,7 @@ func (c *IconCursor) readStartElement(se xml.StartElement) (err error) {
 		pathCopy := make(rasterx.Path, len(c.Path))
 		copy(pathCopy, c.Path)
 		c.icon.SVGPaths = append(c.icon.SVGPaths,
-			SvgPath{c.StyleStack[len(c.StyleStack)-1], pathCopy})
+			SvgPath{c.states[len(c.states)-1].style, pathCopy})
 		c.Path = c.Path[:0]
 	}
 	return

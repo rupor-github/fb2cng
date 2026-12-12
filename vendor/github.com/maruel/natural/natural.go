@@ -10,10 +10,7 @@
 // It does so with no memory allocation.
 package natural
 
-import (
-	"strconv"
-	"strings"
-)
+import "strings"
 
 // Less does a 'natural' comparison on the two strings.
 //
@@ -26,7 +23,9 @@ func Less(a, b string) bool {
 
 // Compare does a 'natural' comparison on the two strings.
 //
-// It treats digits as decimal numbers, so that Compare("10", "2") return >0.
+// It returns a negative number, zero, or a positive number according to the
+// order of a and b. It treats digit runs as decimal numbers.
+// For example, Compare("10", "2") returns a positive number.
 //
 // This function does no memory allocation.
 func Compare(a, b string) int {
@@ -40,36 +39,14 @@ func Compare(a, b string) int {
 		}
 		if ia := digits(a); ia > 0 {
 			if ib := digits(b); ib > 0 {
-				// Both sides have digits.
-				an, aerr := strconv.ParseUint(a[:ia], 10, 64)
-				bn, berr := strconv.ParseUint(b[:ib], 10, 64)
-				if aerr == nil && berr == nil {
-					// Fast path: both fit in uint64
-					if an != bn {
-						// #nosec G40
-						return int(an - bn)
-					}
-					// Semantically the same digits, e.g. "00" == "0", "01" == "1". In
-					// this case, only continue processing if there's trailing data on
-					// both sides, otherwise do lexical comparison.
-					if ia != len(a) && ib != len(b) {
-						a = a[ia:]
-						b = b[ib:]
-						continue
-					}
-				} else {
-					// Slow path: at least one number exceeds uint64
-					// Both are still pure digits (verified by ia > 0 and ib > 0)
-					result := compareNumericStrings(a[:ia], b[:ib])
-					if result != 0 {
-						return result
-					}
-					// Numbers are semantically equal, continue if both have trailing data
-					if ia != len(a) && ib != len(b) {
-						a = a[ia:]
-						b = b[ib:]
-						continue
-					}
+				if result := compareNumericStrings(a[:ia], b[:ib]); result != 0 {
+					return result
+				}
+				// Compare suffixes when both exist. Otherwise use lexical order.
+				if ia != len(a) && ib != len(b) {
+					a = a[ia:]
+					b = b[ib:]
+					continue
 				}
 			}
 		}
@@ -100,7 +77,7 @@ func commonPrefix(a, b string) int {
 	}
 	_ = a[m-1]
 	_ = b[m-1]
-	for i := 0; i < m; i++ {
+	for i := range m {
 		ca := a[i]
 		cb := b[i]
 		if (ca >= '0' && ca <= '9') || (cb >= '0' && cb <= '9') || ca != cb {
@@ -111,7 +88,7 @@ func commonPrefix(a, b string) int {
 }
 
 func digits(s string) int {
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		c := s[i]
 		if c < '0' || c > '9' {
 			return i
@@ -120,20 +97,16 @@ func digits(s string) int {
 	return len(s)
 }
 
-// compareNumericStrings compares two numeric strings without parsing them.
-// This handles arbitrarily large numbers that don't fit in uint64.
-// It does no memory allocation.
+// compareNumericStrings compares decimal digit runs of any length by value.
 func compareNumericStrings(a, b string) int {
-	// Strip leading zeros
 	a = trimLeadingZeros(a)
 	b = trimLeadingZeros(b)
 
-	// Compare by length first (more digits = larger number)
+	// Compare significant digit counts before comparing individual digits.
 	if len(a) != len(b) {
 		return len(a) - len(b)
 	}
 
-	// Same length: lexical comparison works correctly for digits
 	return strings.Compare(a, b)
 }
 
@@ -141,7 +114,7 @@ func compareNumericStrings(a, b string) int {
 // Returns "0" if the string is all zeros.
 // This function does no memory allocation (only string slicing).
 func trimLeadingZeros(s string) string {
-	for i := 0; i < len(s); i++ {
+	for i := range len(s) {
 		if s[i] != '0' {
 			return s[i:]
 		}

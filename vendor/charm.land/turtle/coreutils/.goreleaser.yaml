@@ -1,0 +1,35 @@
+version: 2
+
+project_name: coreutils
+
+dist: coreutils/dist
+
+monorepo:
+  tag_prefix: coreutils/
+  dir: coreutils
+
+builds:
+  - main: ./cmd/...
+    goos: [linux, darwin, windows, freebsd, openbsd, netbsd, android]
+    goarch: [386, amd64, arm64]
+    ignore:
+      - goos: darwin
+        goarch: 386
+      - goos: android
+        goarch: 386
+      - goos: android
+        goarch: amd64
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Tag }}_{{ .Os }}_{{ .Arch }}'
+    files:
+      - ../LICENSE
+      - ../NOTICE
+      - README.md
+
+checksum:
+  name_template: '{{ .ProjectName }}_{{ .Tag }}_checksums.txt'
