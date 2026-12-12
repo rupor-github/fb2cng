@@ -319,16 +319,16 @@ func parseSVGVectorPaint(value string) (*color.NRGBA, error) {
 	if paint, ok := colornames.Map[strings.ToLower(value)]; ok {
 		return &color.NRGBA{R: paint.R, G: paint.G, B: paint.B, A: paint.A}, nil
 	}
-	// Keep the parser conservative; notably oksvg's color parser substitutes black
-	// for url() paints, which must never be mistaken for supported vector artwork.
+	// Restrict the general SVG color parser to hexadecimal paints.
 	if !strings.HasPrefix(value, "#") {
 		return nil, errors.New("paint is not a named or hexadecimal solid color")
 	}
-	r, g, b, err := oksvg.ParseSVGColorNum(value)
+	paint, err := oksvg.ParseSVGColor(value)
 	if err != nil {
 		return nil, err
 	}
-	return &color.NRGBA{R: r, G: g, B: b, A: 255}, nil
+	rgba := color.NRGBAModel.Convert(paint).(color.NRGBA)
+	return &rgba, nil
 }
 
 func svgVectorNumberValue(value string) (float64, error) {

@@ -2,6 +2,7 @@ package images
 
 import (
 	"errors"
+	"image/color"
 	"math"
 	"os"
 	"path/filepath"
@@ -94,7 +95,7 @@ func TestReadVectorSVG(t *testing.T) {
 func TestReadVectorSVGStyleAndTransforms(t *testing.T) {
 	scene, err := ReadVectorSVG([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20" fill="red">
 <g transform="translate(10 5) scale(2)" stroke="blue" fill-opacity="0.5">
-<path d="M1 2L3 4" fill="red" style="fill:#00ff00;stroke-width:2px;stroke-linecap:round;stroke-linejoin:bevel;
+<path d="M1 2L3 4" fill="red" style="fill:#00ff00;stroke:#0aF;stroke-width:2px;stroke-linecap:round;stroke-linejoin:bevel;
 stroke-miterlimit:5;stroke-dasharray:1,2,3;stroke-dashoffset:-1;fill-rule:evenodd;stroke-opacity:25%"/>
 <path d="M2 3L4 5" fill="none"/>
 </g></svg>`))
@@ -106,7 +107,9 @@ stroke-miterlimit:5;stroke-dasharray:1,2,3;stroke-dashoffset:-1;fill-rule:evenod
 	if x != 12 || y != 9 {
 		t.Fatalf("transformed point = %v/%v, want 12/9", x, y)
 	}
-	if path.Fill.R != 0 || path.Fill.G != 255 || path.Stroke.B != 255 || path.FillOpacity != 0.5 || path.StrokeOpacity != 0.25 {
+	if path.Fill == nil || *path.Fill != (color.NRGBA{G: 255, A: 255}) ||
+		path.Stroke == nil || *path.Stroke != (color.NRGBA{G: 170, B: 255, A: 255}) ||
+		path.FillOpacity != 0.5 || path.StrokeOpacity != 0.25 {
 		t.Fatalf("unexpected paints: %+v", path.VectorSVGStyle)
 	}
 	if path.StrokeWidth != 2 || path.Cap != 1 || path.Join != 2 || path.MiterLimit != 5 || !path.EvenOdd ||
@@ -122,6 +125,8 @@ func TestReadVectorSVGUnsupportedRejectsEntireScene(t *testing.T) {
 	for _, tt := range []struct{ name, body string }{
 		{"gradient", `<defs><linearGradient id="g"/></defs><path d="M1 2L3 4" fill="url(#g)"/>`},
 		{"unresolved paint", `<path d="M1 2L3 4" fill="url(#missing)"/>`},
+		{"invalid hex paint", `<path d="M1 2L3 4" fill="#0xz"/>`},
+		{"unsupported functional paint", `<path d="M1 2L3 4" fill="rgb(0,0,0)"/>`},
 		{"text", `<text x="1" y="2">Text</text>`},
 		{"image", `<image href="data:image/png;base64,AA=="/>`},
 		{"clip", `<path d="M1 2L3 4" clip-path="url(#clip)"/>`},
