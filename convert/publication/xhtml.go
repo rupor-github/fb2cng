@@ -888,7 +888,8 @@ func collectAndClassifyFootnoteParagraphs(aside *etree.Element) []*etree.Element
 	var collect func(parent *etree.Element)
 	collect = func(parent *etree.Element) {
 		for _, child := range parent.ChildElements() {
-			if child.Tag == "p" {
+			switch child.Tag {
+			case "p":
 				// Add or append "footnote" class to paragraph
 				existingClass := child.SelectAttrValue("class", "")
 				if existingClass != "" {
@@ -898,7 +899,7 @@ func collectAndClassifyFootnoteParagraphs(aside *etree.Element) []*etree.Element
 					child.CreateAttr("class", "footnote")
 				}
 				paragraphs = append(paragraphs, child)
-			} else if child.Tag == "div" {
+			case "div":
 				// Recurse into wrapper divs (epigraph, annotation, etc.)
 				collect(child)
 			}

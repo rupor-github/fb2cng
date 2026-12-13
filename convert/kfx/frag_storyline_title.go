@@ -2,6 +2,7 @@ package kfx
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"fbc/content"
@@ -199,10 +200,10 @@ func addTitleAsHeading(
 				event.IsFootnoteLink = isFootnoteLink
 			} else {
 				// Check context for link info (innermost link wins)
-				for i := len(styleContext) - 1; i >= 0; i-- {
-					if styleContext[i].LinkTo != "" {
-						event.LinkTo = styleContext[i].LinkTo
-						event.IsFootnoteLink = styleContext[i].IsFootnoteLink
+				for _, style := range slices.Backward(styleContext) {
+					if style.LinkTo != "" {
+						event.LinkTo = style.LinkTo
+						event.IsFootnoteLink = style.IsFootnoteLink
 						break
 					}
 				}

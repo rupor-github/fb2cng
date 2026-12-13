@@ -83,8 +83,8 @@ func TestBodySVGScreenLimit(t *testing.T) {
 				common.OutputFmtPdf, common.OutputFmtMd,
 			} {
 				t.Run(fmt.Sprintf("%dx%d/%s/raster=%t", size.w, size.h, output, force), func(t *testing.T) {
-					data := []byte(fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d">
-<rect width="100%%" height="100%%" fill="red"/></svg>`, size.w, size.h))
+					data := fmt.Appendf(nil, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d">
+<rect width="100%%" height="100%%" fill="red"/></svg>`, size.w, size.h)
 					cfg := &config.ImagesConfig{
 						ScaleFactor: 2, FitToScreen: true, RasterizeSVG: force, JPEGQuality: 95,
 						Screen: config.ScreenConfig{Width: 53, Height: 80},

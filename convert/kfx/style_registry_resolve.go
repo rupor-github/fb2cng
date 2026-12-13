@@ -1,6 +1,9 @@
 package kfx
 
-import "maps"
+import (
+	"maps"
+	"slices"
+)
 
 // EnsureBaseStyle ensures a style exists, creating a minimal one if needed.
 // Unlike EnsureStyle it does NOT mark the style as used for output.
@@ -171,8 +174,8 @@ func (sr *StyleRegistry) resolveInheritance(def StyleDef) StyleDef {
 
 	// Merge properties from root ancestor to child (child overrides parent)
 	merged := make(map[KFXSymbol]any)
-	for i := len(chain) - 1; i >= 0; i-- {
-		maps.Copy(merged, chain[i].Properties)
+	for _, ancestor := range slices.Backward(chain) {
+		maps.Copy(merged, ancestor.Properties)
 	}
 
 	sr.tracer.TraceInheritance(def.Name, def.Parent, merged)

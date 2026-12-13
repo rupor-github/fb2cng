@@ -79,8 +79,8 @@ func TestKVGStrokeRenderProbes(t *testing.T) {
 <path d="M80 260H520" stroke="#8800aa" stroke-width="12" fill="none" stroke-dasharray="40 20" stroke-dashoffset="70"/>`, 300},
 	} {
 		t.Run(probe.name, func(t *testing.T) {
-			svg := []byte(fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 %d">
-<rect width="600" height="%d" fill="white"/>%s</svg>`, probe.height, probe.height, probe.body))
+			svg := fmt.Appendf(nil, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 %d">
+<rect width="600" height="%d" fill="white"/>%s</svg>`, probe.height, probe.height, probe.body)
 			scene, err := imgutil.ReadVectorSVG(svg)
 			if err != nil {
 				t.Fatal(err)

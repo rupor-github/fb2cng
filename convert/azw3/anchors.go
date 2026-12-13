@@ -34,8 +34,8 @@ func assignTextAnchors(ctx context.Context, doc *pendingDocument, body *etree.El
 		}
 		inTable := item.table || element.Tag == "table"
 		children := element.ChildElements()
-		for i := len(children) - 1; i >= 0; i-- {
-			stack = append(stack, candidate{element: children[i], table: inTable})
+		for _, child := range slices.Backward(children) {
+			stack = append(stack, candidate{element: child, table: inTable})
 		}
 		// These are compiler-owned attributes, not authored publication anchors.
 		element.RemoveAttr("aid")

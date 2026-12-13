@@ -385,8 +385,7 @@ func BenchmarkHyphString(b *testing.B) {
 		b.Fatal(err)
 	}
 
-	b.ResetTimer()
-	for range b.N {
+	for b.Loop() {
 		h.hyphString(testStr, `-`)
 	}
 }
@@ -405,8 +404,7 @@ func BenchmarkHyphStringRU(b *testing.B) {
 		b.Fatal(err)
 	}
 
-	b.ResetTimer()
-	for range b.N {
+	for b.Loop() {
 		h.hyphString(testStrRU, `-`)
 	}
 }

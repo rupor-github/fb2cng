@@ -128,7 +128,7 @@ func unpackProbe(t *testing.T, name string, data, apnx []byte) string {
 	if err != nil {
 		t.Fatalf("KindleUnpack failed: %v\n%s", err, output)
 	}
-	for _, line := range strings.Split(string(output), "\n") {
+	for line := range strings.SplitSeq(string(output), "\n") {
 		lower := strings.ToLower(line)
 		if strings.Contains(lower, "warning") || strings.Contains(lower, "error") || strings.Contains(lower, "traceback") ||
 			strings.Contains(lower, "retargeting") || strings.Contains(lower, "incorrect insert position") ||

@@ -228,7 +228,7 @@ func TestWalk_EarlyTermination(t *testing.T) {
 	}
 
 	w := zip.NewWriter(zipFile)
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		fw, err := w.Create(filepath.Join("files", "file"+string(rune('0'+i))+".txt"))
 		if err != nil {
 			t.Fatalf("Failed to create file: %v", err)
@@ -305,7 +305,7 @@ func TestWalk_FileContent(t *testing.T) {
 
 func TestWalkFunc(t *testing.T) {
 	// Test that WalkFunc has the correct signature
-	var fn WalkFunc = func(archive string, file *zip.File) error {
+	var fn WalkFunc = func(string, *zip.File) error {
 		return nil
 	}
 

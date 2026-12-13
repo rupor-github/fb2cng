@@ -49,9 +49,10 @@ func TestBuild(t *testing.T) {
 						}
 						documents := slices.Collect(pub.Documents())
 						wantFiles := []string{"annotation-page-1.xhtml", "index00001.xhtml", "footnotes.xhtml"}
-						if placement == common.TOCPagePlacementBefore {
+						switch placement {
+						case common.TOCPagePlacementBefore:
 							wantFiles = append([]string{"toc-page-1.xhtml"}, wantFiles...)
-						} else if placement == common.TOCPagePlacementAfter {
+						case common.TOCPagePlacementAfter:
 							wantFiles = append(wantFiles, "toc-page-1.xhtml")
 						}
 						var gotFiles []string

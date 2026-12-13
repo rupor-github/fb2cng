@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"time"
 
 	"fbc/utils/filepub"
@@ -334,8 +335,7 @@ func (b *outputBundle) cleanup(keepBackup, committed bool) error {
 		}
 	}
 	if !committed {
-		for i := len(b.directories) - 1; i >= 0; i-- {
-			path := b.directories[i]
+		for _, path := range slices.Backward(b.directories) {
 			entries, err := os.ReadDir(path)
 			if errors.Is(err, os.ErrNotExist) || err == nil && len(entries) > 0 {
 				continue // Never remove unrelated or retained recovery files.

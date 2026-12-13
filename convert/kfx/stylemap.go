@@ -100,13 +100,10 @@ func parseStyleMapCSSValue(val, unit string) css.Value {
 	}
 
 	// Try to split number+unit (e.g., 1.5em)
-	numPart := ""
-	unitPart := ""
+	numPart, unitPart := val, ""
 	for i, r := range val {
-		if (r >= '0' && r <= '9') || r == '.' || r == '-' || r == '+' {
-			numPart += string(r)
-		} else {
-			unitPart = val[i:]
+		if !(r >= '0' && r <= '9' || r == '.' || r == '-' || r == '+') {
+			numPart, unitPart = val[:i], val[i:]
 			break
 		}
 	}

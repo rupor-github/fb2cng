@@ -104,9 +104,10 @@ func writeDebugArtifacts(
 	for _, name := range slices.Sorted(maps.Keys(text.References)) {
 		reference := text.References[name]
 		kind := "image"
-		if reference.Kind == resourceFont {
+		switch reference.Kind {
+		case resourceFont:
 			kind = "font"
-		} else if reference.Kind == resourceSVG {
+		case resourceSVG:
 			kind = "svg-flow"
 		}
 		inputData := fmt.Sprintf("azw3-resources/%s-%04d.bin", kind, reference.Number)

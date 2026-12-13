@@ -24,8 +24,8 @@ func nullImportTable(t testing.TB, field string, annotated bool) []byte {
 		_ = w.BeginStruct()
 		for _, name := range []string{"name", "version", "max_id"} {
 			_ = w.FieldName(ion.NewSymbolTokenFromString(name))
-			switch {
-			case name == field:
+			switch name {
+			case field:
 				if annotated {
 					_ = w.Annotation(ion.NewSymbolTokenFromString("$ion"))
 				}
@@ -34,9 +34,9 @@ func nullImportTable(t testing.TB, field string, annotated bool) []byte {
 					typ = ion.StringType
 				}
 				_ = w.WriteNullType(typ)
-			case name == "name":
+			case "name":
 				_ = w.WriteString("YJ_symbols")
-			case name == "version":
+			case "version":
 				_ = w.WriteInt(10)
 			default:
 				_ = w.WriteInt(int64(LargestKnownSymbol))

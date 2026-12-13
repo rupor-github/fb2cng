@@ -583,10 +583,7 @@ func removeFingerprints(data []byte) ([]byte, int, error) {
 		count++
 
 		// Copy up to dataStride bytes of actual data.
-		copyLen := dataStride
-		if copyLen > len(data) {
-			copyLen = len(data)
-		}
+		copyLen := min(dataStride, len(data))
 		out = append(out, data[:copyLen]...)
 		data = data[copyLen:]
 	}

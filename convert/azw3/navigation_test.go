@@ -88,9 +88,10 @@ func TestCompileNavigation(t *testing.T) {
 		if parents[i] != missingRecord {
 			values[21] = []uint32{parents[i]}
 		}
-		if i == 1 {
+		switch i {
+		case 1:
 			values[22], values[23] = []uint32{3}, []uint32{4}
-		} else if i == 3 {
+		case 3:
 			values[22], values[23] = []uint32{5}, []uint32{5}
 		}
 		entries = append(entries, indexEntry{Key: fmt.Sprintf("%X", i), Values: values})

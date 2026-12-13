@@ -118,11 +118,12 @@ func paginationProperty(property, value string) (paginationDeclaration, bool, bo
 		important, value = true, strings.TrimSpace(value[:at])
 	}
 	supported := value == "always" || value == "auto" || value == "avoid"
-	if property == "display" {
+	switch property {
+	case "display":
 		supported = slices.Contains([]string{"none", "block", "inline", "inline-block", "table", "list-item", "flex", "grid"}, value)
-	} else if property == "position" {
+	case "position":
 		supported = slices.Contains([]string{"static", "relative", "absolute", "fixed"}, value)
-	} else if property == "float" {
+	case "float":
 		supported = slices.Contains([]string{"none", "left", "right"}, value)
 	}
 	return paginationDeclaration{property: property, value: value, important: important}, true, supported
@@ -131,7 +132,7 @@ func paginationProperty(property, value string) (paginationDeclaration, bool, bo
 func parsePaginationSelector(selector string) (paginationRule, bool) {
 	rule := paginationRule{selector: selector}
 	child := false
-	for _, field := range strings.Fields(strings.ReplaceAll(selector, ">", " > ")) {
+	for field := range strings.FieldsSeq(strings.ReplaceAll(selector, ">", " > ")) {
 		if field == ">" {
 			if len(rule.parts) == 0 || child {
 				return rule, false
@@ -248,8 +249,8 @@ func (plan *paginationPlan) apply(ctx context.Context, doc *pendingDocument) err
 		stack = stack[:len(stack)-1]
 		elements = append(elements, element)
 		children := element.ChildElements()
-		for i := len(children) - 1; i >= 0; i-- {
-			stack = append(stack, children[i])
+		for _, child := range slices.Backward(children) {
+			stack = append(stack, child)
 		}
 		state, unresolved := plan.elementState(element)
 		deferred = append(deferred, unresolved...)

@@ -246,9 +246,10 @@ func TestHuffdicMultipleCDICRecords(t *testing.T) {
 				length := uint8(12)
 				if shape == "gapped lengths" {
 					length = 13
-					if i == 0 {
+					switch i {
+					case 0:
 						length = 1
-					} else if i == 1 {
+					case 1:
 						length = 10
 					}
 				}

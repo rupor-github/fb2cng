@@ -603,7 +603,6 @@ func TestWriteStylesheet(t *testing.T) {
 				{Type: "text/css", Data: "body { font-family: serif; }"},
 				{Type: "text/css", Data: "/* custom */"}},
 		},
-		OutputFormat: common.OutputFmtEpub2,
 	}
 
 	sheet, err := publication.AssembleStylesheet(c.Book.Stylesheets, nil)
@@ -670,7 +669,6 @@ func TestWriteStylesheetWithResources(t *testing.T) {
 				},
 			},
 		},
-		OutputFormat: common.OutputFmtEpub2,
 	}
 
 	sheet, err := publication.AssembleStylesheet(c.Book.Stylesheets, nil)
@@ -763,7 +761,6 @@ func TestWriteStylesheetWithNonFontResource(t *testing.T) {
 				},
 			},
 		},
-		OutputFormat: common.OutputFmtEpub2,
 	}
 
 	sheet, err := publication.AssembleStylesheet(c.Book.Stylesheets, nil)

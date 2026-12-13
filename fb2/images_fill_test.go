@@ -42,8 +42,8 @@ func TestCoverFill(t *testing.T) {
 					case "png":
 						data = createTestPNG(t, tt.w, tt.h, true)
 					case "svg":
-						data = []byte(fmt.Sprintf(`<svg viewBox="0 0 %d %d"><rect width="%d" height="%d" fill="red"/></svg>`,
-							tt.w, tt.h, tt.w, tt.h))
+						data = fmt.Appendf(nil, `<svg viewBox="0 0 %d %d"><rect width="%d" height="%d" fill="red"/></svg>`,
+							tt.w, tt.h, tt.w, tt.h)
 					}
 					bo := BinaryObject{ID: "cover", ContentType: "image/" + source, Data: data}
 					if source == "svg" {

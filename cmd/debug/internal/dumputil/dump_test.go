@@ -89,11 +89,12 @@ func TestDumpOutputsProtectExistingDestinations(t *testing.T) {
 					}
 					checkDumpOutput(t, path, writer.name == "resources")
 				}
-				if kind == "dangling symlink" {
+				switch kind {
+				case "dangling symlink":
 					if _, err := os.Lstat(target); !errors.Is(err, os.ErrNotExist) {
 						t.Fatalf("created dangling symlink target: %v", err)
 					}
-				} else if kind == "symlink" {
+				case "symlink":
 					data, err := os.ReadFile(target)
 					if err != nil || !bytes.Equal(data, original) {
 						t.Fatalf("symlink target changed: %q, err=%v", data, err)

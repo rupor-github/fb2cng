@@ -24,12 +24,12 @@ func nullImportProlog(tb testing.TB, field string, typ ion.Type) []byte {
 	_ = w.BeginStruct()
 	for _, name := range []string{"name", "version", "max_id"} {
 		_ = w.FieldName(ion.NewSymbolTokenFromString(name))
-		switch {
-		case name == field:
+		switch name {
+		case field:
 			_ = w.WriteNullType(typ)
-		case name == "name":
+		case "name":
 			_ = w.WriteString("ProtectedData")
-		case name == "version":
+		case "version":
 			_ = w.WriteInt(1)
 		default:
 			_ = w.WriteInt(64)

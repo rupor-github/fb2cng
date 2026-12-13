@@ -1,6 +1,7 @@
 package kfx
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 
@@ -318,10 +319,10 @@ func processMixedInlineSegments(
 				event.LinkTo = linkTo
 				event.IsFootnoteLink = isFootnoteLink
 			} else {
-				for i := len(styleContext) - 1; i >= 0; i-- {
-					if styleContext[i].LinkTo != "" {
-						event.LinkTo = styleContext[i].LinkTo
-						event.IsFootnoteLink = styleContext[i].IsFootnoteLink
+				for _, style := range slices.Backward(styleContext) {
+					if style.LinkTo != "" {
+						event.LinkTo = style.LinkTo
+						event.IsFootnoteLink = style.IsFootnoteLink
 						break
 					}
 				}

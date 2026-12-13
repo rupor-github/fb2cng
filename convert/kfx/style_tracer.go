@@ -101,9 +101,10 @@ func (t *StyleTracer) TraceAssign(contentType string, contentID string, styleNam
 		return
 	}
 	var details strings.Builder
-	details.WriteString(fmt.Sprintf("to %s %q at %s", contentType, contentID, location))
+	fmt.Fprintf(&details, "to %s %q at %s", contentType, contentID, location)
 	if styleSpec != "" {
-		details.WriteString(fmt.Sprintf("\n  from spec: %s", styleSpec))
+		details.WriteString("\n  from spec: ")
+		details.WriteString(styleSpec)
 	}
 	t.entries = append(t.entries, traceEntry{
 		operation: "ASSIGN",
@@ -221,10 +222,11 @@ func (t *StyleTracer) TraceMarginCollapse(collapseType, nodeID string, beforeMT,
 	}
 
 	var details strings.Builder
-	details.WriteString(fmt.Sprintf("before: mt=%s mb=%s", formatMarginPtr(beforeMT), formatMarginPtr(beforeMB)))
-	details.WriteString(fmt.Sprintf("\n  after: mt=%s mb=%s", formatMarginPtr(afterMT), formatMarginPtr(afterMB)))
+	fmt.Fprintf(&details, "before: mt=%s mb=%s", formatMarginPtr(beforeMT), formatMarginPtr(beforeMB))
+	fmt.Fprintf(&details, "\n  after: mt=%s mb=%s", formatMarginPtr(afterMT), formatMarginPtr(afterMB))
 	if containerInfo != "" {
-		details.WriteString(fmt.Sprintf("\n  container: %s", containerInfo))
+		details.WriteString("\n  container: ")
+		details.WriteString(containerInfo)
 	}
 
 	t.entries = append(t.entries, traceEntry{
@@ -251,9 +253,10 @@ func (t *StyleTracer) TraceStyleVariant(originalStyle, newStyle string, marginTo
 	if originalStyle == newStyle {
 		details.WriteString("(reused existing style)")
 	} else {
-		details.WriteString(fmt.Sprintf("original: %s", originalStyle))
+		details.WriteString("original: ")
+		details.WriteString(originalStyle)
 	}
-	details.WriteString(fmt.Sprintf("\n  margins: mt=%s mb=%s", formatMarginPtr(marginTop), formatMarginPtr(marginBottom)))
+	fmt.Fprintf(&details, "\n  margins: mt=%s mb=%s", formatMarginPtr(marginTop), formatMarginPtr(marginBottom))
 
 	t.entries = append(t.entries, traceEntry{
 		operation: "VARIANT",
@@ -292,14 +295,16 @@ func (t *StyleTracer) TraceMarginAccumulate(marginType, styleName, action string
 	}
 
 	var details strings.Builder
-	details.WriteString(fmt.Sprintf("action: %s", action))
+	details.WriteString("action: ")
+	details.WriteString(action)
 	if existing != nil {
-		details.WriteString(fmt.Sprintf(", existing: %s", traceFormatValue(existing)))
+		details.WriteString(", existing: ")
+		details.WriteString(traceFormatValue(existing))
 	}
-	details.WriteString(fmt.Sprintf(", incoming: %s", traceFormatValue(incoming)))
-	details.WriteString(fmt.Sprintf(", result: %s", traceFormatValue(result)))
+	fmt.Fprintf(&details, ", incoming: %s, result: %s", traceFormatValue(incoming), traceFormatValue(result))
 	if containerPath != "(no containers)" {
-		details.WriteString(fmt.Sprintf("\n  containers: %s", containerPath))
+		details.WriteString("\n  containers: ")
+		details.WriteString(containerPath)
 	}
 
 	t.entries = append(t.entries, traceEntry{
@@ -323,19 +328,22 @@ func (t *StyleTracer) Flush() string {
 	// Write summary
 	sb.WriteString("Summary:\n")
 	for section, count := range t.sections {
-		sb.WriteString(fmt.Sprintf("  %s: %d\n", section, count))
+		fmt.Fprintf(&sb, "  %s: %d\n", section, count)
 	}
 	sb.WriteString("\n")
 
 	// Write detailed trace
 	sb.WriteString("Detailed Trace:\n")
-	sb.WriteString(strings.Repeat("-", 80) + "\n")
+	sb.WriteString(strings.Repeat("-", 80))
+	sb.WriteByte('\n')
 
 	for i, entry := range t.entries {
-		sb.WriteString(fmt.Sprintf("[%04d] %s: %s\n", i+1, entry.operation, entry.styleName))
+		fmt.Fprintf(&sb, "[%04d] %s: %s\n", i+1, entry.operation, entry.styleName)
 		if entry.details != "" {
 			for line := range strings.SplitSeq(entry.details, "\n") {
-				sb.WriteString("       " + line + "\n")
+				sb.WriteString("       ")
+				sb.WriteString(line)
+				sb.WriteByte('\n')
 			}
 		}
 		sb.WriteString("\n")

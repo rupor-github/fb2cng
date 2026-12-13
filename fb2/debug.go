@@ -509,35 +509,35 @@ func FormatRefPath(path []any) string {
 		}
 		switch v := elem.(type) {
 		case *Body:
-			result.WriteString(fmt.Sprintf("Body{name:%q,kind:%s}", v.Name, v.Kind))
+			fmt.Fprintf(&result, "Body{name:%q,kind:%s}", v.Name, v.Kind)
 		case *Section:
-			result.WriteString(fmt.Sprintf("Section{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Section{id:%q}", v.ID)
 		case *Paragraph:
-			result.WriteString(fmt.Sprintf("Paragraph{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Paragraph{id:%q}", v.ID)
 		case *Flow:
-			result.WriteString(fmt.Sprintf("Flow{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Flow{id:%q}", v.ID)
 		case *FlowItem:
-			result.WriteString(fmt.Sprintf("FlowItem{kind:%s}", v.Kind))
+			fmt.Fprintf(&result, "FlowItem{kind:%s}", v.Kind)
 		case *Epigraph:
 			result.WriteString("Epigraph")
 		case *Poem:
-			result.WriteString(fmt.Sprintf("Poem{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Poem{id:%q}", v.ID)
 		case *Cite:
-			result.WriteString(fmt.Sprintf("Cite{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Cite{id:%q}", v.ID)
 		case *Table:
-			result.WriteString(fmt.Sprintf("Table{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Table{id:%q}", v.ID)
 		case *Image:
-			result.WriteString(fmt.Sprintf("Image{id:%q,href:%q}", v.ID, v.Href))
+			fmt.Fprintf(&result, "Image{id:%q,href:%q}", v.ID, v.Href)
 		case *InlineImage:
-			result.WriteString(fmt.Sprintf("InlineImage{href:%q}", v.Href))
+			fmt.Fprintf(&result, "InlineImage{href:%q}", v.Href)
 		case *InlineSegment:
-			result.WriteString(fmt.Sprintf("InlineSegment{kind:%s}", v.Kind))
+			fmt.Fprintf(&result, "InlineSegment{kind:%s}", v.Kind)
 		case *Stanza:
 			result.WriteString("Stanza")
 		case *BinaryObject:
-			result.WriteString(fmt.Sprintf("Binary{id:%q}", v.ID))
+			fmt.Fprintf(&result, "Binary{id:%q}", v.ID)
 		case *Author:
-			result.WriteString(fmt.Sprintf("Author{id:%q,name:%s %s}", v.ID, v.FirstName, v.LastName))
+			fmt.Fprintf(&result, "Author{id:%q,name:%s %s}", v.ID, v.FirstName, v.LastName)
 		case *Description:
 			result.WriteString("Description")
 		case *TitleInfo:
@@ -545,7 +545,7 @@ func FormatRefPath(path []any) string {
 		case *DocumentInfo:
 			result.WriteString("DocumentInfo")
 		default:
-			result.WriteString(fmt.Sprintf("%T", v))
+			fmt.Fprintf(&result, "%T", v)
 		}
 	}
 	result.WriteString("]")

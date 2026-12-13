@@ -48,10 +48,7 @@ func GetIonProlog() []byte {
 // that have a "max_id" fragment instead of a "$ion_symbol_table" fragment.
 func CreatePrologForMaxID(maxID int) []byte {
 	systemSymCount := len(ion.V1SystemSymbolTable.Symbols())
-	yjCount := maxID - systemSymCount
-	if yjCount < 0 {
-		yjCount = 0
-	}
+	yjCount := max(maxID-systemSymCount, 0)
 	st := createSharedSymbolTable(yjCount)
 	buf := bytes.Buffer{}
 	if err := ion.NewBinaryWriter(&buf, st).Finish(); err != nil {

@@ -2,6 +2,7 @@ package kfx
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"testing"
 
@@ -49,12 +50,12 @@ func TestBodyImageSplit_WithPageBreak(t *testing.T) {
 	}
 
 	// l1 = cover
-	if !containsImage(storylineImages["l1"], "rsrc-cover.jpg") {
+	if !slices.Contains(storylineImages["l1"], "rsrc-cover.jpg") {
 		t.Errorf("l1 (cover) should contain cover image, got %v", storylineImages["l1"])
 	}
 
 	// l2 = body image only
-	if !containsImage(storylineImages["l2"], "rsrc-body-img.jpg") {
+	if !slices.Contains(storylineImages["l2"], "rsrc-body-img.jpg") {
 		t.Errorf("l2 (body image) should contain body image, got %v", storylineImages["l2"])
 	}
 	// l2 should NOT contain any text content (title), verify by absence of heading resources
@@ -70,7 +71,7 @@ func TestBodyImageSplit_WithPageBreak(t *testing.T) {
 	}
 
 	// l3 = body title (no body image since it was split out)
-	if containsImage(storylineImages["l3"], "rsrc-body-img.jpg") {
+	if slices.Contains(storylineImages["l3"], "rsrc-body-img.jpg") {
 		t.Errorf("l3 (body title) should NOT contain body image, got %v", storylineImages["l3"])
 	}
 
@@ -116,12 +117,12 @@ func TestBodyImageNoSplit_WithoutPageBreak(t *testing.T) {
 	}
 
 	// l1 = cover
-	if !containsImage(storylineImages["l1"], "rsrc-cover.jpg") {
+	if !slices.Contains(storylineImages["l1"], "rsrc-cover.jpg") {
 		t.Errorf("l1 (cover) should contain cover image, got %v", storylineImages["l1"])
 	}
 
 	// l2 = combined body intro (image + title)
-	if !containsImage(storylineImages["l2"], "rsrc-body-img.jpg") {
+	if !slices.Contains(storylineImages["l2"], "rsrc-body-img.jpg") {
 		t.Errorf("l2 (body intro) should contain body image, got %v", storylineImages["l2"])
 	}
 
@@ -317,14 +318,4 @@ func extractImageResourcesFromFrag(frag *Fragment) []string {
 
 	search(frag.Value)
 	return images
-}
-
-// containsImage checks if an image resource name is in the list.
-func containsImage(images []string, target string) bool {
-	for _, img := range images {
-		if img == target {
-			return true
-		}
-	}
-	return false
 }

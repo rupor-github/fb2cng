@@ -210,6 +210,9 @@ func TestManifestContainsAllEntries(t *testing.T) {
 				}
 			}
 			rc.Close()
+			if err := scanner.Err(); err != nil {
+				t.Fatalf("failed to read MANIFEST: %v", err)
+			}
 			break
 		}
 	}
