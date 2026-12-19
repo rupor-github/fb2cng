@@ -616,6 +616,9 @@ func parseBody(el *etree.Element, log *zap.Logger) (Body, error) {
 		Name: el.SelectAttrValue("name", ""),
 		Lang: xmlLang(el),
 	}
+	recoverParagraphs := el.SelectElement("section") == nil
+	var recovered Section
+	var paragraphCount int
 	for _, child := range el.ChildElements() {
 		switch child.Tag {
 		case "image":
@@ -637,8 +640,22 @@ func parseBody(el *etree.Element, log *zap.Logger) (Body, error) {
 			}
 			body.Sections = append(body.Sections, section)
 		default:
+			if recoverParagraphs && child.Tag == "p" {
+				items, err := parseFlowItem(child, el.Tag, log)
+				if err != nil {
+					return body, err
+				}
+				recovered.Content = append(recovered.Content, items...)
+				paragraphCount++
+				continue
+			}
 			log.Warn("Unexpected tag in body, ignoring", zap.String("parent", el.Tag), zap.String("tag", child.Tag))
 		}
+	}
+	if paragraphCount > 0 {
+		body.Sections = append(body.Sections, recovered)
+		log.Warn("FB2 body has no sections; wrapped direct paragraphs in an untitled section",
+			zap.String("body", body.Name), zap.Int("paragraphs", paragraphCount))
 	}
 	return body, nil
 }

@@ -11,6 +11,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest"
+	"go.uber.org/zap/zaptest/observer"
 )
 
 func TestBuildFictionBookFromSample(t *testing.T) {
@@ -57,6 +58,69 @@ func mustElement(t *testing.T, xml string) *etree.Element {
 		t.Fatalf("xml has no root element")
 	}
 	return doc.Root()
+}
+
+func TestParseBodySectionFallback(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		content    string
+		paragraphs []string
+		warning    string
+	}{
+		{
+			name:       "direct paragraphs",
+			content:    `<p>First <emphasis>paragraph</emphasis></p><p>Second paragraph</p>`,
+			paragraphs: []string{"First paragraph", "Second paragraph"},
+			warning:    "FB2 body has no sections; wrapped direct paragraphs in an untitled section",
+		},
+		{
+			name:       "explicit section",
+			content:    `<p>Unexpected</p><section><p>Section paragraph</p></section>`,
+			paragraphs: []string{"Section paragraph"},
+			warning:    "Unexpected tag in body, ignoring",
+		},
+		{name: "title only"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			core, logs := observer.New(zap.WarnLevel)
+			el := mustElement(t, `<body><title><p>Book title</p></title>`+tt.content+`</body>`)
+			body, err := parseBody(el, zap.New(core))
+			if err != nil {
+				t.Fatalf("parseBody: %v", err)
+			}
+			if got := body.AsTitleText(""); got != "Book title" {
+				t.Errorf("body title = %q, want %q", got, "Book title")
+			}
+			if tt.warning == "" {
+				if logs.Len() != 0 {
+					t.Errorf("unexpected warnings: %v", logs.All())
+				}
+			} else if logs.Len() != 1 || logs.FilterMessage(tt.warning).Len() != 1 {
+				t.Errorf("warnings = %v, want one %q", logs.All(), tt.warning)
+			}
+			if len(tt.paragraphs) == 0 {
+				if len(body.Sections) != 0 {
+					t.Errorf("got %d sections, want none", len(body.Sections))
+				}
+				return
+			}
+			if len(body.Sections) != 1 || body.Sections[0].Title != nil {
+				t.Fatalf("expected one untitled section, got %+v", body.Sections)
+			}
+			items := body.Sections[0].Content
+			if len(items) != len(tt.paragraphs) {
+				t.Fatalf("got %d flow items, want %d", len(items), len(tt.paragraphs))
+			}
+			for i, want := range tt.paragraphs {
+				if items[i].Kind != FlowParagraph || items[i].Paragraph == nil {
+					t.Fatalf("flow item %d is not a paragraph", i)
+				}
+				if got := items[i].Paragraph.AsPlainText(); got != want {
+					t.Errorf("paragraph %d = %q, want %q", i, got, want)
+				}
+			}
+		})
+	}
 }
 
 func TestParsePublishInfo(t *testing.T) {
