@@ -1736,8 +1736,11 @@ func TestWriteCoverPage(t *testing.T) {
 		},
 		CoverID: "cover",
 	}
+	c.ImagesIndex["cover"].Dim.Width = 600
+	c.ImagesIndex["cover"].Dim.Height = 900
 
 	cfg := &config.DocumentConfig{}
+	cfg.Images.Cover.Resize = common.ImageResizeModeStretch
 
 	err := writeCoverPage(zw, c, cfg, log)
 	if err != nil {
@@ -1764,8 +1767,13 @@ func TestWriteCoverPage(t *testing.T) {
 			content, _ := io.ReadAll(rc)
 			rc.Close()
 
-			if !strings.Contains(string(content), "cover.jpg") {
-				t.Error("Cover page should reference cover image")
+			for _, want := range []string{
+				`width="100%" height="100%" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice"`,
+				`width="600" height="900" xlink:href="cover.jpg"`,
+			} {
+				if !strings.Contains(string(content), want) {
+					t.Errorf("cover page missing %s", want)
+				}
 			}
 		}
 	}

@@ -263,36 +263,28 @@ func generateCoverPageDoc(c *content.Content, cfg *config.DocumentConfig, log *z
 	svg.CreateAttr("xmlns", "http://www.w3.org/2000/svg")
 	svg.CreateAttr("xmlns:xlink", "http://www.w3.org/1999/xlink")
 
-	switch cfg.Images.Cover.Resize {
-	case common.ImageResizeModeStretch:
-		svg.CreateAttr("viewBox", "0 0 100 100")
-		svg.CreateAttr("preserveAspectRatio", "xMidYMid slice")
-		svgImage := svg.CreateElement("image")
-		svgImage.CreateAttr("x", "0")
-		svgImage.CreateAttr("y", "0")
-		svgImage.CreateAttr("width", "100")
-		svgImage.CreateAttr("height", "100")
-		svgImage.CreateAttr("xlink:href", coverImage.Filename)
-	case common.ImageResizeModeKeepAR:
-		fallthrough
-	default:
-		// Use actual image dimensions for ImageResizeModeNone
-		w, h := coverImage.Dim.Width, coverImage.Dim.Height
-		// Fallback to config values if dimensions are not set
-		if w == 0 || h == 0 {
-			w, h = cfg.Images.Screen.Width, cfg.Images.Screen.Height
-			log.Debug("Cover image dimensions not available, using config values",
-				zap.Int("width", w), zap.Int("height", h))
-		}
-		svg.CreateAttr("viewBox", fmt.Sprintf("0 0 %d %d", w, h))
-		svg.CreateAttr("preserveAspectRatio", "xMidYMid meet")
-		svgImage := svg.CreateElement("image")
-		svgImage.CreateAttr("x", "0")
-		svgImage.CreateAttr("y", "0")
-		svgImage.CreateAttr("width", fmt.Sprintf("%d", w))
-		svgImage.CreateAttr("height", fmt.Sprintf("%d", h))
-		svgImage.CreateAttr("xlink:href", coverImage.Filename)
+	w, h := coverImage.Dim.Width, coverImage.Dim.Height
+	if w == 0 || h == 0 {
+		w, h = cfg.Images.Screen.Width, cfg.Images.Screen.Height
+		log.Debug("Cover image dimensions not available, using config values",
+			zap.Int("width", w), zap.Int("height", h))
 	}
+
+	aspectRatio := "xMidYMid meet"
+	if cfg.Images.Cover.Resize == common.ImageResizeModeStretch {
+		svg.CreateAttr("width", "100%")
+		svg.CreateAttr("height", "100%")
+		aspectRatio = "xMidYMid slice"
+	}
+	svg.CreateAttr("viewBox", fmt.Sprintf("0 0 %d %d", w, h))
+	svg.CreateAttr("preserveAspectRatio", aspectRatio)
+
+	svgImage := svg.CreateElement("image")
+	svgImage.CreateAttr("x", "0")
+	svgImage.CreateAttr("y", "0")
+	svgImage.CreateAttr("width", strconv.Itoa(w))
+	svgImage.CreateAttr("height", strconv.Itoa(h))
+	svgImage.CreateAttr("xlink:href", coverImage.Filename)
 
 	return doc, nil
 }
