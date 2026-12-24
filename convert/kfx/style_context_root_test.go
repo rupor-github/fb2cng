@@ -9,8 +9,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/faurik/fb2cng/v2/content"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/content"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func resolvedStyleProps(t *testing.T, registry *StyleRegistry, tag, classes string) map[KFXSymbol]any {

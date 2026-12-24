@@ -1,4 +1,4 @@
-module github.com/faurik/fb2cng/v2
+module github.com/rupor-github/fb2cng/v2
 
 go 1.27.5
 

@@ -16,9 +16,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/convert/publication"
-	"github.com/faurik/fb2cng/v2/convert/tocnav"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/convert/tocnav"
 )
 
 func TestCompileBook(t *testing.T) {

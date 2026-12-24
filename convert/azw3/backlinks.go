@@ -8,8 +8,8 @@ import (
 
 	"github.com/beevik/etree"
 
-	"github.com/faurik/fb2cng/v2/content"
-	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/content"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
 )
 
 // compileBacklinks resolves labels against their reference occurrences in the

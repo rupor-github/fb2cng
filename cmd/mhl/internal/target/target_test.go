@@ -3,7 +3,7 @@ package target
 import (
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/common"
 )
 
 func TestSupported(t *testing.T) {

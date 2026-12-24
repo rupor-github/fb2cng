@@ -6,8 +6,8 @@ import (
 
 	"golang.org/x/text/language"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/config"
 )
 
 func setupTestBook(t *testing.T, book *FictionBook) *FictionBook {

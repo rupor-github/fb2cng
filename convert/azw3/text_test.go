@@ -16,7 +16,7 @@ import (
 	"github.com/beevik/etree"
 	"golang.org/x/net/html"
 
-	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
 )
 
 func textTestPublication(t *testing.T) *publication.Publication {

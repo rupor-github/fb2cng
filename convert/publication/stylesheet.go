@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/faurik/fb2cng/v2/css"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/css"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 // Stylesheet contains combined CSS and its resources in source stylesheet order.

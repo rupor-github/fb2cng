@@ -5,7 +5,7 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/convert/kfx/envelope"
+	"github.com/rupor-github/fb2cng/v2/convert/kfx/envelope"
 )
 
 func TestReadFileEnvelope(t *testing.T) {

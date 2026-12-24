@@ -10,7 +10,7 @@ import (
 	"go.uber.org/zap/buffer"
 	"go.uber.org/zap/zapcore"
 
-	"github.com/faurik/fb2cng/v2/misc"
+	"github.com/rupor-github/fb2cng/v2/misc"
 )
 
 type LoggerConfig struct {

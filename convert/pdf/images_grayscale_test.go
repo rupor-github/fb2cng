@@ -13,10 +13,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/config"
-	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestPDFGrayscalePreservesGIFLayout(t *testing.T) {

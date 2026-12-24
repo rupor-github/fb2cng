@@ -10,8 +10,8 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/config"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestGenerateAZW3DropcapMarkup(t *testing.T) {

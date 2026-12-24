@@ -20,11 +20,11 @@ import (
 	_ "golang.org/x/image/tiff"
 	_ "golang.org/x/image/webp"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/config"
-	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
-	"github.com/faurik/fb2cng/v2/fb2"
-	imgutil "github.com/faurik/fb2cng/v2/utils/images"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/rupor-github/fb2cng/v2/fb2"
+	imgutil "github.com/rupor-github/fb2cng/v2/utils/images"
 )
 
 type pdfImageResource struct {

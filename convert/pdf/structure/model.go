@@ -1,6 +1,6 @@
 package structure
 
-import "github.com/faurik/fb2cng/v2/fb2"
+import "github.com/rupor-github/fb2cng/v2/fb2"
 
 // UnitKind identifies a top-level structural unit in the book plan.
 type UnitKind int

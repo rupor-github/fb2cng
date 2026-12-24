@@ -1,7 +1,7 @@
 package kfx
 
 import (
-	"github.com/faurik/fb2cng/v2/css"
+	"github.com/rupor-github/fb2cng/v2/css"
 )
 
 // selectorStyleName returns the KFX style name for a CSS selector.

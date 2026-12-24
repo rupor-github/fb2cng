@@ -7,8 +7,8 @@ import (
 
 	"github.com/maruel/natural"
 
-	"github.com/faurik/fb2cng/v2/fb2"
-	"github.com/faurik/fb2cng/v2/utils/debug"
+	"github.com/rupor-github/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/utils/debug"
 )
 
 type treeWriter struct {

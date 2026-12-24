@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/config"
-	"github.com/faurik/fb2cng/v2/content"
-	contentText "github.com/faurik/fb2cng/v2/content/text"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/content"
+	contentText "github.com/rupor-github/fb2cng/v2/content/text"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func pdfPrintedFootnotesEnabled(c *content.Content) bool {

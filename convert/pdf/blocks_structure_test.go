@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestAppendParagraphBlockWithClassesConvertsImageOnlyParagraphsToContextStyledImageBlocks(t *testing.T) {

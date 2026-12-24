@@ -3,7 +3,7 @@ package tocnav
 import (
 	"math"
 
-	"github.com/faurik/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/common"
 )
 
 // Item is a flat navigation item with an effective source nesting level.

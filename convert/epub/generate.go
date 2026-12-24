@@ -18,14 +18,14 @@ import (
 	fixzip "github.com/hidez8891/zip"
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/config"
-	"github.com/faurik/fb2cng/v2/content"
-	"github.com/faurik/fb2cng/v2/convert/kobo"
-	"github.com/faurik/fb2cng/v2/convert/metainfo"
-	"github.com/faurik/fb2cng/v2/convert/publication"
-	"github.com/faurik/fb2cng/v2/convert/tocnav"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/content"
+	"github.com/rupor-github/fb2cng/v2/convert/kobo"
+	"github.com/rupor-github/fb2cng/v2/convert/metainfo"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/convert/tocnav"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 const (

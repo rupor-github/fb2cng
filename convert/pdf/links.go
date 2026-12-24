@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/rupor-github/fb2cng/v2/convert/pdf/docwriter"
 )
 
 func addLinkAnnotations(page *pdfPage, block pdfTextBlock, line paragraphLine, searchStart int, x float64, y float64, fontSize float64) {

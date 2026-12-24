@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/common"
 )
 
 func TestNormalizeStylesheetsKF8Media(t *testing.T) {

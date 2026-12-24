@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"fmt"
 
-	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/rupor-github/fb2cng/v2/convert/pdf/docwriter"
 )
 
 type pdfMissingGlyphBox struct {

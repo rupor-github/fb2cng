@@ -8,7 +8,7 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"github.com/faurik/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/common"
 )
 
 func TestParseStylesheetResources(t *testing.T) {

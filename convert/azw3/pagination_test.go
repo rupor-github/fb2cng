@@ -9,7 +9,7 @@ import (
 
 	"github.com/beevik/etree"
 
-	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
 )
 
 func TestCompileTextPagination(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestPDFStyleResolverAppliesRootPageMargins(t *testing.T) {

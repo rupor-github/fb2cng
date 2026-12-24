@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/css"
+	"github.com/rupor-github/fb2cng/v2/css"
 )
 
 func TestRewriteStylesheetURLs(t *testing.T) {

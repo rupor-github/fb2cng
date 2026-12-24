@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/convert/publication"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/convert/publication"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestAssembleAZW3StylesheetPreservesCascade(t *testing.T) {

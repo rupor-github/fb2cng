@@ -9,7 +9,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/config"
+	"github.com/rupor-github/fb2cng/v2/config"
 )
 
 func TestEncodeImage_GrayscaleJPEG(t *testing.T) {

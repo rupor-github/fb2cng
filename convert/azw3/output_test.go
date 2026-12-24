@@ -15,7 +15,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/v2/utils/filepub"
+	"github.com/rupor-github/fb2cng/v2/utils/filepub"
 )
 
 type outputFixture struct {

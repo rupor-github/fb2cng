@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/common"
 )
 
 func TestLoadConfiguration_Grayscale(t *testing.T) {

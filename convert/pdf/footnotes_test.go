@@ -3,9 +3,9 @@ package pdf
 import (
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/common"
-	"github.com/faurik/fb2cng/v2/content"
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/common"
+	"github.com/rupor-github/fb2cng/v2/content"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func testPDFPrintedFootnoteContent(sections ...fb2.Section) *content.Content {

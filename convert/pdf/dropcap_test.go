@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestPDFDropcapInlineRunSplitPreservesFirstRuneStyle(t *testing.T) {

@@ -10,7 +10,7 @@ import (
 
 	"github.com/amazon-ion/ion-go/ion"
 
-	"github.com/faurik/fb2cng/v2/css"
+	"github.com/rupor-github/fb2cng/v2/css"
 )
 
 // StyleTracer records style resolution and assignment operations for debugging.

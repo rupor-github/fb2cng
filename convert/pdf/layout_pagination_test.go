@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/rupor-github/fb2cng/v2/fb2"
 )
 
 func TestLayoutPDFPagesKeepsHeadingWithNextParagraph(t *testing.T) {

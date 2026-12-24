@@ -9,5 +9,5 @@ func GetVersion() string {
 }
 
 func GetGitHash() string {
-	return "2fb78b06b2c826e94849bfde43790d8e150b33ae"
+	return "8f38a67dd919afbc3bb5cd07c4fa51b93546876c*"
 }
