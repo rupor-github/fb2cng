@@ -983,6 +983,7 @@
             <a l:href="#s_7">Глава 7</a>
           </emphasis>
         </p>
+        <p>Ссылки на <a l:href="#s_8_title_first">первый</a> и <a l:href="#s_8_title_second">второй</a> абзацы заголовка вложенной секции.</p>
         <empty-line></empty-line>
         <subtitle>Аннотация в теле книги.</subtitle>
         <empty-line></empty-line>
@@ -999,6 +1000,13 @@
         <p><strong>•</strong> вложенные секции <emphasis>&lt;section></emphasis> (любое число, обязательно);</p>
         <p><strong>•</strong> произвольный набор (в произвольном количестве) из элементов <emphasis>&lt;p>, &lt;image>, &lt;poem>, &lt;subtitle>, &lt;cite>, &lt;empty-line>, &lt;table></emphasis>.</p>
       </annotation>
+      <section id="s_8_title_links">
+        <title>
+          <p id="s_8_title_first">Ссылки на абзацы заголовка</p>
+          <p id="s_8_title_second">Второй абзац заголовка</p>
+        </title>
+        <p>При стандартных настройках эта вложенная секция начинается с новой страницы. В TXT и Markdown этот текст должен появиться один раз.</p>
+      </section>
       <section>
         <section>
           <title>
