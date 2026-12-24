@@ -131,6 +131,9 @@ func (l *pdfPageLayout) reserveTextDropcapFootnotes(
 
 func (l *pdfPageLayout) renderTextBlock(r *pdfTextBlockRender) error {
 	addPDFPageAnchor(l.page, r.block.ID)
+	if len(r.lines) == 0 {
+		addPDFPageAnchor(l.page, r.block.TitleParagraphID)
+	}
 	l.y -= r.blockSpaceBefore()
 	r.backgroundX = r.blockLeft + r.style.MarginLeft
 	r.backgroundWidth = blockBoxWidth(r.blockWidthLimit, r.style)
@@ -221,6 +224,9 @@ func (l *pdfPageLayout) renderTextLines(r *pdfTextBlockRender) error {
 	for lineIndex, line := range r.lines {
 		if err := l.prepareTextLinePage(r, line, lineIndex); err != nil {
 			return err
+		}
+		if lineIndex == 0 {
+			addPDFPageAnchor(l.page, r.block.TitleParagraphID)
 		}
 		x := r.blockLeft + r.style.MarginLeft + r.style.PaddingLeft + line.Indent
 		available := r.blockWidth - line.Indent

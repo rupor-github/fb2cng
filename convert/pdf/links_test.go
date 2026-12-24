@@ -252,8 +252,11 @@ func TestGenerateLinkAnnotations(t *testing.T) {
 			Bodies: []fb2.Body{{
 				Kind: fb2.BodyMain,
 				Sections: []fb2.Section{{
-					ID:    "target",
-					Title: &fb2.Title{Items: []fb2.TitleItem{{Paragraph: &fb2.Paragraph{Text: []fb2.InlineSegment{{Text: "Target"}}}}}},
+					ID: "target",
+					Title: &fb2.Title{Items: []fb2.TitleItem{
+						{Paragraph: &fb2.Paragraph{ID: "title1", Text: []fb2.InlineSegment{{Text: "Target"}}}},
+						{Paragraph: &fb2.Paragraph{ID: "title2", Text: []fb2.InlineSegment{{Text: "Subtitle"}}}},
+					}},
 					Content: []fb2.FlowItem{{
 						Kind: fb2.FlowParagraph,
 						Paragraph: &fb2.Paragraph{Text: []fb2.InlineSegment{
@@ -261,6 +264,8 @@ func TestGenerateLinkAnnotations(t *testing.T) {
 							{Kind: fb2.InlineLink, Href: "https://example.com", Children: []fb2.InlineSegment{{Text: "example"}}},
 							{Text: " and "},
 							{Kind: fb2.InlineLink, Href: "#target", Children: []fb2.InlineSegment{{Text: "target"}}},
+							{Text: " and "},
+							{Kind: fb2.InlineLink, Href: "#title2", Children: []fb2.InlineSegment{{Text: "subtitle"}}},
 						}},
 					}},
 				}},
@@ -281,6 +286,10 @@ func TestGenerateLinkAnnotations(t *testing.T) {
 		"/Subtype /Link",
 		"/URI <68747470733A2F2F6578616D706C652E636F6D>",
 		"/Dest <746172676574>",
+		"/Dest <7469746C6532>",
+		"<746172676574> [", // target
+		"<7469746C6531> [", // title1
+		"<7469746C6532> [", // title2
 	} {
 		if !strings.Contains(pdfText, want) {
 			t.Fatalf("generated PDF does not contain %q", want)

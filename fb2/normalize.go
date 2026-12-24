@@ -32,6 +32,42 @@ func (fb *FictionBook) NormalizeFootnoteBodies(log *zap.Logger) (*FictionBook, F
 	return fb, footnotesIndex
 }
 
+// RetargetFootnoteTitleLinks keeps links navigable when the output replaces or omits
+// the authored title paragraphs of a footnote.
+func (fb *FictionBook) RetargetFootnoteTitleLinks() {
+	targets := make(map[string]string)
+	for i := range fb.Bodies {
+		body := &fb.Bodies[i]
+		if !body.Footnotes() {
+			continue
+		}
+		for j := range body.Sections {
+			section := &body.Sections[j]
+			if section.ID == "" || section.Title == nil {
+				continue
+			}
+			for _, item := range section.Title.Items {
+				if item.Paragraph != nil && item.Paragraph.ID != "" {
+					targets[item.Paragraph.ID] = "#" + section.ID
+				}
+			}
+		}
+	}
+	if len(targets) == 0 {
+		return
+	}
+
+	// NormalizeLinks will report malformed hrefs when it validates the links.
+	links := fb.buildReverseLinkIndex(zap.NewNop())
+	for id, target := range targets {
+		for _, ref := range links[id] {
+			if ref.Type == "inline-link" {
+				ref.Path[len(ref.Path)-1].(*InlineSegment).Href = target
+			}
+		}
+	}
+}
+
 // NormalizeLinks validates all links and replaces broken ones with text or
 // points broken image links to notFoundImage. Processes vignettes and adds
 // them to binaries with unique IDs. Returns the FictionBook with broken

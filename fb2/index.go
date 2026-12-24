@@ -237,8 +237,18 @@ func (fb *FictionBook) indexSectionIDs(index IDIndex, s *Section, path []any) {
 		index[s.ID] = ElementRef{Type: "section", Path: path}
 	}
 
-	// Title paragraphs don't contain IDs themselves, only references to IDs
-	// So we don't need to index them for IDs
+	if s.Title != nil {
+		titlePath := append(append([]any{}, path...), s.Title)
+		for i := range s.Title.Items {
+			item := &s.Title.Items[i]
+			if item.Paragraph != nil && item.Paragraph.ID != "" {
+				index[item.Paragraph.ID] = ElementRef{
+					Type: "paragraph",
+					Path: append(append([]any{}, titlePath...), item, item.Paragraph),
+				}
+			}
+		}
+	}
 
 	for i := range s.Epigraphs {
 		epiPath := append(append([]any{}, path...), &s.Epigraphs[i])

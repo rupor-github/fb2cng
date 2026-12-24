@@ -269,10 +269,6 @@ func appendTitleParagraphBlocks(
 		if item.Paragraph == nil {
 			continue
 		}
-		paragraph := *item.Paragraph
-		if anchorID != "" && paragraph.ID == "" {
-			paragraph.ID = anchorID
-		}
 		positionClass := titleParagraphPositionStyleClass(styleClass, firstParagraph)
 		firstParagraph = false
 		before := len(*blocks)
@@ -281,15 +277,20 @@ func appendTitleParagraphBlocks(
 			pdfParagraphBlockOptions{
 				Content:                    c,
 				Kind:                       pdfBlockParagraph,
-				Paragraph:                  &paragraph,
+				Paragraph:                  item.Paragraph,
 				Depth:                      1,
 				StyleClasses:               joinStyleClasses(styleClass, positionClass),
 				ContextClasses:             contextClasses,
 				StripRootHorizontalMargins: stripRootHorizontalMargins,
 			},
 		)
-		if len(*blocks) > before {
+		if len(*blocks) > before && anchorID != "" {
+			block := &(*blocks)[before]
+			block.TitleParagraphID = block.ID
+			block.ID = anchorID
 			anchorID = ""
+		} else if len(*blocks) == before && item.Paragraph.ID != "" && !pdfPrintedFootnotesEnabled(c) {
+			*blocks = append(*blocks, pdfTextBlock{Kind: pdfBlockAnchor, ID: item.Paragraph.ID})
 		}
 	}
 }
@@ -345,10 +346,11 @@ func appendTitleBlocks(blocks *[]pdfTextBlock, opts pdfTitleBlockOptions) {
 		firstParagraph = false
 		if imageID, alt, ok := paragraphImageOnly(item.Paragraph); ok {
 			appendStyledImageBlock(blocks, pdfStyledImageBlockOptions{
-				ImageID:   imageID,
-				AnchorID:  anchorID,
-				Alt:       alt,
-				StyleName: pdfStyleImage,
+				ImageID:          imageID,
+				AnchorID:         anchorID,
+				TitleParagraphID: item.Paragraph.ID,
+				Alt:              alt,
+				StyleName:        pdfStyleImage,
 				StyleClasses: joinStyleClasses(
 					headerStyleName,
 					item.Paragraph.Style,
@@ -379,6 +381,7 @@ func appendTitleBlocks(blocks *[]pdfTextBlock, opts pdfTitleBlockOptions) {
 				pdfTextBlock{
 					Kind:                       pdfBlockHeading,
 					ID:                         anchorID,
+					TitleParagraphID:           item.Paragraph.ID,
 					Text:                       text,
 					Runs:                       runs,
 					Depth:                      depth,
@@ -391,6 +394,8 @@ func appendTitleBlocks(blocks *[]pdfTextBlock, opts pdfTitleBlockOptions) {
 			)
 			anchorID = ""
 			prevWasImageOnlyHeadingParagraph = false
+		} else if item.Paragraph.ID != "" {
+			*blocks = append(*blocks, pdfTextBlock{Kind: pdfBlockAnchor, ID: item.Paragraph.ID})
 		}
 	}
 }
@@ -544,6 +549,7 @@ func appendImageBlock(blocks *[]pdfTextBlock, opts pdfImageBlockOptions) {
 type pdfStyledImageBlockOptions struct {
 	ImageID                    string
 	AnchorID                   string
+	TitleParagraphID           string
 	Alt                        string
 	StyleName                  string
 	StyleClasses               string
@@ -562,6 +568,7 @@ func appendStyledImageBlock(blocks *[]pdfTextBlock, opts pdfStyledImageBlockOpti
 	*blocks = append(*blocks, pdfTextBlock{
 		Kind:                       pdfBlockImage,
 		ID:                         opts.AnchorID,
+		TitleParagraphID:           opts.TitleParagraphID,
 		Text:                       strings.TrimSpace(opts.Alt),
 		StyleName:                  styleName,
 		StyleClasses:               strings.TrimSpace(opts.StyleClasses),

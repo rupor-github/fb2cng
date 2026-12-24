@@ -47,12 +47,16 @@ func addTitleAsHeading(
 	// This ensures inline styles (like sub/sup) inherit font-size from the heading.
 	inlineCtx := ctx.Push(headingTag, headerStyleBase)
 
+	type titleParagraphAnchor struct {
+		id     string
+		offset int
+	}
 	var (
 		nw               = newNormalizingWriter() // Normalizes whitespace and tracks rune count
 		events           []StyleEventRef
 		firstParagraph   = true
 		prevWasEmptyLine = false
-		firstParaID      string                  // Store ID of first paragraph for EID mapping
+		paragraphAnchors []titleParagraphAnchor
 		backlinkRefIDs   []BacklinkRefWithOffset // Backlink refs to register after EID is assigned
 	)
 
@@ -247,7 +251,6 @@ func addTitleAsHeading(
 			var paraStyle string
 			if firstParagraph {
 				paraStyle = headerStyleBase + "-first"
-				firstParaID = item.Paragraph.ID
 				firstParagraph = false
 			} else {
 				paraStyle = headerStyleBase + "-next"
@@ -255,6 +258,9 @@ func addTitleAsHeading(
 
 			// Add style event for entire paragraph span
 			paraStart := nw.RuneCount()
+			if idToEID != nil && item.Paragraph.ID != "" {
+				paragraphAnchors = append(paragraphAnchors, titleParagraphAnchor{id: item.Paragraph.ID, offset: paraStart})
+			}
 
 			// Build initial inline style context with paragraph style for multi-paragraph titles.
 			// This ensures inline elements (sub, sup, etc.) inherit paragraph-level properties
@@ -362,10 +368,10 @@ func addTitleAsHeading(
 
 	eid := sb.AddContentWithHeadingDeferred(SymText, contentName, offset, styleSpec, segmentedEvents, headingLevel)
 
-	// Map first paragraph ID to the combined entry's EID
-	if firstParaID != "" {
-		if _, exists := idToEID[firstParaID]; !exists {
-			idToEID[firstParaID] = anchorTarget{EID: eid}
+	// Each title paragraph starts at a rune offset within the combined heading.
+	for _, anchor := range paragraphAnchors {
+		if _, exists := idToEID[anchor.id]; !exists {
+			idToEID[anchor.id] = anchorTarget{EID: eid, Offset: min(anchor.offset, totalLen-1)}
 		}
 	}
 

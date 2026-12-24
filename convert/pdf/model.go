@@ -83,6 +83,8 @@ func (k pdfBlockKind) String() string {
 		return "toc-entry"
 	case pdfBlockPageBreak:
 		return "page-break"
+	case pdfBlockAnchor:
+		return "anchor"
 	case pdfBlockTable:
 		return "table"
 	case pdfBlockTableCell:
@@ -102,6 +104,7 @@ const (
 	pdfBlockImage
 	pdfBlockTOCEntry
 	pdfBlockPageBreak
+	pdfBlockAnchor
 	pdfBlockTable
 	pdfBlockTableCell
 )
@@ -138,6 +141,8 @@ type pdfTextBlock struct {
 	Text  string
 	Runs  []pdfInlineRun
 	Depth int
+	// TitleParagraphID is an authored anchor that can share a block with the section anchor.
+	TitleParagraphID string
 
 	// StyleName selects the element/default style; StyleClasses are explicit
 	// classes on this block; ContextClasses are ancestor/container classes used by

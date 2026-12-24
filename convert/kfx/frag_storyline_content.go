@@ -138,6 +138,16 @@ func processStorylineSectionContent(
 		titleCtx := NewStyleContext(styles).Push("div", wrapperClass)
 		markTitleStylesUsed(wrapperClass, headerClassBase, styles)
 		addTitleAsHeading(c, section.Title, titleCtx, headerClassBase, headingLevel, sb, styles, imageResources, ca, idToEID)
+		// A title paragraph with no rendered entry can still point to its section.
+		if target, ok := idToEID[section.ID]; ok {
+			for _, item := range section.Title.Items {
+				if item.Paragraph != nil && item.Paragraph.ID != "" {
+					if _, exists := idToEID[item.Paragraph.ID]; !exists {
+						idToEID[item.Paragraph.ID] = target
+					}
+				}
+			}
+		}
 
 		// Add bottom vignette - style resolved with position filtering at build time
 		addVignetteImage(c.Book, sb, imageResources, vigBottomPos)

@@ -47,6 +47,7 @@ func (l *pdfPageLayout) layoutImageBlock(blockIndex int, block pdfTextBlock, sty
 		l.y -= style.PaddingTop
 	}
 	addPDFPageAnchor(l.page, block.ID)
+	addPDFPageAnchor(l.page, block.TitleParagraphID)
 	backgroundTop := l.y + style.PaddingTop
 	l.y -= height
 	imageX := blockLeft + style.MarginLeft + style.PaddingLeft

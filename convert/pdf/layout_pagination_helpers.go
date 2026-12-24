@@ -57,7 +57,7 @@ func nextBlockKeepHeight(
 		switch block.Kind {
 		case pdfBlockPageBreak:
 			return 0, nil
-		case pdfBlockEmptyLine:
+		case pdfBlockEmptyLine, pdfBlockAnchor:
 			continue
 		}
 		style := blockStyles[i]

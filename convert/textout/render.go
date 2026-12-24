@@ -374,7 +374,9 @@ func (r *renderer) renderUnit(unit *structure.Unit) error {
 			r.renderBodyIntro(unit.Body, unit.ID)
 		}
 	case structure.UnitSection:
-		if unit.Section != nil {
+		// Text output renders nested sections in their parent's flow. Split units
+		// are only needed by paginated renderers.
+		if unit.IsTopLevel && unit.Section != nil {
 			r.renderSection(unit.Section, max(1, unit.TitleDepth+1))
 		}
 	case structure.UnitFootnotesBody:
@@ -1087,7 +1089,6 @@ func (r *renderer) titleWithAnchor(title *fb2.Title, depth int, anchorID string)
 	if title == nil {
 		return
 	}
-	anchorWritten := false
 	for i := range title.Items {
 		item := &title.Items[i]
 		if item.EmptyLine {
@@ -1095,12 +1096,8 @@ func (r *renderer) titleWithAnchor(title *fb2.Title, depth int, anchorID string)
 			continue
 		}
 		if item.Paragraph != nil {
-			anchor := ""
-			if !anchorWritten {
-				anchor = anchorID
-				anchorWritten = true
-			}
-			r.headingWithAnchor(r.renderParagraph(item.Paragraph), depth, anchor)
+			r.headingWithAnchor(r.renderParagraph(item.Paragraph), depth, anchorID, item.Paragraph.ID)
+			anchorID = ""
 		}
 	}
 }
@@ -1109,18 +1106,23 @@ func (r *renderer) heading(text string, depth int) {
 	r.headingWithAnchor(text, depth, "")
 }
 
-func (r *renderer) headingWithAnchor(text string, depth int, anchorID string) {
+func (r *renderer) headingWithAnchor(text string, depth int, anchorIDs ...string) {
 	text = strings.TrimSpace(text)
-	if text == "" {
+	if r.format == formatMD {
+		var heading []string
+		for _, id := range anchorIDs {
+			if anchor := markdownAnchor(id); anchor != "" {
+				heading = append(heading, "<a id=\""+anchor+"\"></a>")
+			}
+		}
+		if text != "" {
+			level := min(max(depth, 1), 6)
+			heading = append(heading, strings.Repeat("#", level)+" "+text)
+		}
+		r.block(strings.Join(heading, "\n"))
 		return
 	}
-	if r.format == formatMD {
-		level := min(max(depth, 1), 6)
-		heading := strings.Repeat("#", level) + " " + text
-		if anchor := markdownAnchor(anchorID); anchor != "" {
-			heading = "<a id=\"" + anchor + "\"></a>\n" + heading
-		}
-		r.block(heading)
+	if text == "" {
 		return
 	}
 	if depth <= 1 {

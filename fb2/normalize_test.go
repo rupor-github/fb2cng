@@ -418,6 +418,37 @@ func TestNormalizeLinks(t *testing.T) {
 	}
 }
 
+func TestNormalizeSectionTitleLinks(t *testing.T) {
+	mainLink := InlineSegment{Kind: InlineLink, Href: "#main-title", Text: "Chapter title"}
+	noteLink := InlineSegment{Kind: InlineLink, Href: "#note-title", Text: "Note title"}
+	book := &FictionBook{Bodies: []Body{
+		{Kind: BodyMain, Sections: []Section{{
+			ID:    "chapter",
+			Title: &Title{Items: []TitleItem{{Paragraph: &Paragraph{ID: "main-title"}}}},
+			Content: []FlowItem{{
+				Kind:      FlowParagraph,
+				Paragraph: &Paragraph{Text: []InlineSegment{mainLink, noteLink}},
+			}},
+		}}},
+		{Kind: BodyFootnotes, Sections: []Section{{
+			ID:    "note",
+			Title: &Title{Items: []TitleItem{{Paragraph: &Paragraph{ID: "note-title"}}}},
+		}}},
+	}}
+	_, ids, links := book.NormalizeLinks(nil, zap.NewNop())
+	for _, id := range []string{"main-title", "note-title"} {
+		if ids[id].Type != "paragraph" || len(links[id]) != 1 {
+			t.Errorf("title target %q: ID = %v, links = %v", id, ids[id], links[id])
+		}
+	}
+
+	book.RetargetFootnoteTitleLinks()
+	_, _, links = book.NormalizeLinks(nil, zap.NewNop())
+	if len(links["main-title"]) != 1 || len(links["note-title"]) != 0 || len(links["note"]) != 1 {
+		t.Fatalf("links after retargeting floating note title: %v", links)
+	}
+}
+
 func TestNormalizeLinks_BrokenImageLinks(t *testing.T) {
 	log := zaptest.NewLogger(t, zaptest.WrapOptions(zap.AddCaller(), zap.AddCallerSkip(1)))
 

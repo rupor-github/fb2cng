@@ -222,15 +222,25 @@ func TestRenderMarkdownFrontMatterExpandedMetadata(t *testing.T) {
 
 func TestRenderMarkdownTOCLinksToStableAnchors(t *testing.T) {
 	c := testContent(common.OutputFmtMd)
+	c.Book.SetSectionPageBreaks(map[int]bool{2: true})
+	chapterTitle := title("Chapter One")
+	chapterTitle.Items[0].Paragraph.ID = "first-title"
+	chapterTitle.Items = append(chapterTitle.Items, fb2.TitleItem{
+		Paragraph: &fb2.Paragraph{ID: "second-title", Text: []fb2.InlineSegment{{Kind: fb2.InlineText, Text: "Subtitle"}}},
+	})
 	c.Book.Bodies = []fb2.Body{{
 		Kind: fb2.BodyMain,
 		Sections: []fb2.Section{{
 			ID:    "s_1",
-			Title: title("Chapter One"),
+			Title: chapterTitle,
 			Content: []fb2.FlowItem{{Kind: fb2.FlowSection, Section: &fb2.Section{
-				ID:      "s_2",
-				Title:   title("Nested Chapter"),
-				Content: []fb2.FlowItem{paragraphItem(fb2.InlineSegment{Kind: fb2.InlineText, Text: "Text"})},
+				ID: "s_2",
+				Title: &fb2.Title{Items: []fb2.TitleItem{{Paragraph: &fb2.Paragraph{
+					ID: "nested-title", Text: []fb2.InlineSegment{{Kind: fb2.InlineText, Text: "Nested Chapter"}},
+				}}}},
+				Content: []fb2.FlowItem{paragraphItem(fb2.InlineSegment{
+					Kind: fb2.InlineLink, Href: "#second-title", Children: []fb2.InlineSegment{{Kind: fb2.InlineText, Text: "back to subtitle"}},
+				})},
 			}}},
 		}},
 	}}
@@ -242,10 +252,15 @@ func TestRenderMarkdownTOCLinksToStableAnchors(t *testing.T) {
 		t.Fatalf("Render() error = %v", err)
 	}
 
-	assertContains(t, got, "- [Chapter One](#s_1)")
+	assertContains(t, got, "- [Chapter One. Subtitle](#s_1)")
 	assertContains(t, got, "  - [Nested Chapter](#s_2)")
-	assertContains(t, got, "<a id=\"s_1\"></a>\n## Chapter One")
-	assertContains(t, got, "<a id=\"s_2\"></a>\n### Nested Chapter")
+	assertContains(t, got, "<a id=\"s_1\"></a>\n<a id=\"first-title\"></a>\n## Chapter One")
+	assertContains(t, got, "<a id=\"second-title\"></a>\n## Subtitle")
+	assertContains(t, got, "<a id=\"s_2\"></a>\n<a id=\"nested-title\"></a>\n### Nested Chapter")
+	assertContains(t, got, "[back to subtitle](#second-title)")
+	if count := strings.Count(got, `<a id="nested-title"></a>`); count != 1 {
+		t.Errorf("nested title rendered %d times, want 1", count)
+	}
 }
 
 func TestRenderTXTReadableOutput(t *testing.T) {

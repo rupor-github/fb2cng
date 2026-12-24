@@ -163,6 +163,10 @@ func (l *pdfPageLayout) finish() error {
 
 func (l *pdfPageLayout) layoutBlocks() error {
 	for blockIndex, block := range l.doc.Blocks {
+		if block.Kind == pdfBlockAnchor {
+			addPDFPageAnchor(l.page, block.ID)
+			continue
+		}
 		if block.Kind == pdfBlockPageBreak {
 			if l.pageHasText {
 				l.newTextPage()

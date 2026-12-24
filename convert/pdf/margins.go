@@ -12,6 +12,10 @@ func (r *pdfStyleResolver) collapsedBlockStyles(blocks []pdfTextBlock, images fb
 	}
 	resolved := make([]pdfBlockResolvedStyle, len(blocks))
 	for i, block := range blocks {
+		if block.Kind == pdfBlockAnchor {
+			resolved[i].Hidden = true
+			continue
+		}
 		resolved[i] = r.styleForBlock(block)
 	}
 

@@ -151,6 +151,27 @@ func TestStartBlock_DoesNotApplyRootMarginsToTitleChildren(t *testing.T) {
 	}
 }
 
+func TestTitleParagraphAnchorsInCombinedHeading(t *testing.T) {
+	registry, _ := parseAndCreateRegistry([]byte{}, nil, zap.NewNop())
+	title := &fb2.Title{Items: []fb2.TitleItem{
+		{Paragraph: &fb2.Paragraph{ID: "first", Text: []fb2.InlineSegment{{Kind: fb2.InlineText, Text: "Глава "}}}},
+		{EmptyLine: true},
+		{Paragraph: &fb2.Paragraph{ID: "second", Text: []fb2.InlineSegment{{Kind: fb2.InlineText, Text: " Часть"}}}},
+	}}
+	sb := NewStorylineBuilder("l1", "c1", 1, registry)
+	anchors := make(eidByFB2ID)
+	addTitleAsHeading(&content.Content{}, title, NewStyleContext(registry), "chapter-title-header", 1, sb, registry, nil,
+		NewContentAccumulator(1), anchors)
+
+	first, second := anchors["first"], anchors["second"]
+	if first.EID == 0 || first.Offset != 0 {
+		t.Fatalf("first title anchor = %+v, want start of the heading", first)
+	}
+	if want := (anchorTarget{EID: first.EID, Offset: len([]rune("Глава\n"))}); second != want {
+		t.Errorf("second title anchor = %+v, want %+v", second, want)
+	}
+}
+
 func TestAddTitleWithInlineImage_DoesNotApplyRootMarginsToTitleParagraph(t *testing.T) {
 	registry, _ := parseAndCreateRegistry([]byte(`
 		html { margin-left: -0.5em; margin-right: -0.5em; }

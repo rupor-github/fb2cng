@@ -237,10 +237,25 @@ func Prepare(ctx context.Context, r io.Reader, srcName string, outputFormat comm
 
 	// Normalize footnote bodies and build footnote index
 	book, footnotes := book.NormalizeFootnoteBodies(log)
+	footnoteMode := env.Cfg.Document.Footnotes.Mode
+	renumberFootnoteLabels := shouldNormalizeFootnoteLabels(outputFormat, footnoteMode)
+	retargetFootnoteTitleLinks := renumberFootnoteLabels
+	if footnoteMode.IsFloat() {
+		// EPUB2 and KEPUB omit title paragraphs in popups. AZW3 flattens them
+		// into a popup label; PDF substitutes a printed label; Markdown and TXT
+		// use an endnote label. Point links to the note before those anchors disappear.
+		switch outputFormat {
+		case common.OutputFmtEpub2, common.OutputFmtKepub, common.OutputFmtAzw3, common.OutputFmtPdf, common.OutputFmtMd, common.OutputFmtTxt:
+			retargetFootnoteTitleLinks = true
+		}
+	}
+	if retargetFootnoteTitleLinks {
+		book.RetargetFootnoteTitleLinks()
+	}
 	// For floatRenumbered mode, renumber footnotes and update labels.
 	// Native PDF printed footnotes use page-local labels assigned during PDF layout,
 	// so label_template is intentionally ignored there.
-	if shouldNormalizeFootnoteLabels(outputFormat, env.Cfg.Document.Footnotes.Mode) {
+	if renumberFootnoteLabels {
 		book, footnotes = book.NormalizeFootnoteLabels(footnotes, env.Cfg.Document.Footnotes.LabelTemplate, outputFormat, log)
 	}
 	// Build id and link indexes replacing/removing broken links (may add not-found image binary and vignette binaries)
