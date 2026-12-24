@@ -23,8 +23,8 @@
 /release_*/
 **/__pycache__/*
 **/*-bcRawMedia/
-misc/version.go
-common/*_code.go
+#misc/version.go
+#common/*_code.go
 content/text/dictionaries/*.txt.gz
 content/text/sentences/*.json.gz
 convert/pdf/fonts/*.ttf.gz
