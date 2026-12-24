@@ -33,3 +33,6 @@ convert/pdf/fonts/*.ttf.gz
 !content/text/sentences/icelandic.json.gz
 !content/text/sentences/korean.json.gz
 !testdata/_Test.fb2
+
+.idea
+.task
