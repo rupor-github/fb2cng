@@ -10,7 +10,7 @@ import (
 	"slices"
 	"time"
 
-	"fbc/utils/filepub"
+	"github.com/faurik/fb2cng/v2/utils/filepub"
 )
 
 type stagedOutput struct {

@@ -3,7 +3,7 @@ package pdf
 import (
 	"strings"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func (r *pdfStyleResolver) collapsedBlockStyles(blocks []pdfTextBlock, images fb2.BookImages) []pdfBlockResolvedStyle {

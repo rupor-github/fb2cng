@@ -3,7 +3,7 @@ package publication
 import (
 	"github.com/beevik/etree"
 
-	"fbc/content"
+	"github.com/faurik/fb2cng/v2/content"
 )
 
 // Markup selects content syntax independently of the actual output format used

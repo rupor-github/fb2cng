@@ -9,7 +9,7 @@ import (
 	"github.com/amazon-ion/ion-go/ion"
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // TestTitleStylesFromCSS verifies that title styles from default.css have proper formatting.

@@ -4,10 +4,10 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/tocnav"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/tocnav"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func generateAnnotation(c *renderState, cfg *config.AnnotationConfig, log *zap.Logger) Chapter {

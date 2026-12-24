@@ -9,10 +9,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/state"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/state"
 )
 
 func TestGenerateCompressedPreservesInnerAndDiagnostics(t *testing.T) {

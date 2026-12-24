@@ -1,7 +1,7 @@
 package fb2
 
 import (
-	"fbc/common"
+	"github.com/faurik/fb2cng/v2/common"
 )
 
 // ImagePolicy separates raster compatibility from backend vector capability.

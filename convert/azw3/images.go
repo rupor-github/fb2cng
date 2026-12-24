@@ -11,10 +11,10 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/convert/publication"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // preparePublicationImages makes a private resource view before resource numbering

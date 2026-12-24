@@ -3,7 +3,7 @@ package kfx
 import (
 	"testing"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func TestConvertWritingMode(t *testing.T) {

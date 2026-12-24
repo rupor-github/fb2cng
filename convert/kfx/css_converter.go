@@ -9,7 +9,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // Converter converts CSS rules to KFX style definitions.

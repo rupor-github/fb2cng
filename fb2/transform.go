@@ -5,7 +5,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"fbc/config"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 // applyTextTransformations applies all requested text transformations

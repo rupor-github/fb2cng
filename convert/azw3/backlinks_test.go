@@ -11,7 +11,7 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/content"
+	"github.com/faurik/fb2cng/v2/content"
 )
 
 func TestCompileBacklinks(t *testing.T) {

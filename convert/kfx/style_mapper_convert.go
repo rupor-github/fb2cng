@@ -7,7 +7,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func convertStyleMapLineHeight(cssVal css.Value, rawVal string) (StructValue, bool) {

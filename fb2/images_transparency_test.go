@@ -10,8 +10,8 @@ import (
 	"go.uber.org/zap/zaptest"
 	"golang.org/x/image/tiff"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 func TestFictionBook_PrepareImages_TIFFWebPTransparency(t *testing.T) {

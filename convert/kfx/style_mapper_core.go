@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // StyleMapper is a thin façade for upcoming stylemap-driven mapping.

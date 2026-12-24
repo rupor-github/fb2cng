@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 type pdfStyleTracer struct {

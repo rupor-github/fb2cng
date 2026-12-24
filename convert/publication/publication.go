@@ -12,11 +12,11 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/tocnav"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/tocnav"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // Publication contains rendered content using publication-relative resource paths.

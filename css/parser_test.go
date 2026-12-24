@@ -7,7 +7,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // allRules collects all top-level rules from a stylesheet's Items.

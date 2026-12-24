@@ -15,8 +15,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"fbc/convert/publication"
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 type resourceKind byte

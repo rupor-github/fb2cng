@@ -11,7 +11,7 @@ import (
 	"sort"
 	"time"
 
-	"fbc/misc"
+	"github.com/faurik/fb2cng/v2/misc"
 )
 
 type ReporterConfig struct {

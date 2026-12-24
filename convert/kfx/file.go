@@ -7,7 +7,7 @@ import (
 	"errors"
 	"fmt"
 
-	"fbc/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/v2/convert/kfx/envelope"
 )
 
 // File holds a decoded book and separate outer-file information.

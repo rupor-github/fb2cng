@@ -6,7 +6,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // TestCSSStylesValueParsing verifies that CSS values from stylemap's CSSStyles

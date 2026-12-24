@@ -8,10 +8,10 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/convert/internal/publicationtest"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/convert/internal/publicationtest"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestBuildMarkupIndependentOfOutputFormat(t *testing.T) {

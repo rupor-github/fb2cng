@@ -12,9 +12,9 @@ import (
 	"github.com/disintegration/imaging"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	imgutil "fbc/utils/images"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 func TestGrayscaleRasterPolicy(t *testing.T) {

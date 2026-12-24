@@ -15,8 +15,8 @@ import (
 	"github.com/h2non/filetype"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // urlExtractPattern extracts URLs from raw CSS value strings such as @font-face src

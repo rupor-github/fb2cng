@@ -10,8 +10,8 @@ import (
 	"github.com/disintegration/imaging"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 func TestBodyImageScreenLimit(t *testing.T) {

@@ -6,10 +6,10 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestBuildBookMetadata_Transliterate(t *testing.T) {

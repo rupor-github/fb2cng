@@ -10,8 +10,8 @@ import (
 	"github.com/srwiley/rasterx"
 	"golang.org/x/image/math/fixed"
 
-	"fbc/convert/pdf/docwriter"
-	imgutil "fbc/utils/images"
+	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 // makePDFSVGForm uses a unit-square bounding box so the existing image placement

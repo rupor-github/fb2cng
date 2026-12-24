@@ -3,7 +3,7 @@ package convert
 import (
 	"testing"
 
-	imgutil "fbc/utils/images"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 func TestDefaultCoverSVGRasterizes(t *testing.T) {

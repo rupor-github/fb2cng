@@ -3,10 +3,10 @@ package pdf
 import (
 	"go.uber.org/zap"
 
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/pdf/structure"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/pdf/structure"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // pdfDocumentSpec is the handoff object between content collection, layout,

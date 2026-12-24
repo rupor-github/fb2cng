@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
-	"fbc/content"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/content"
 )
 
 func TestLayoutPDFPagesWithPrintedFootnoteReservesPushesMainText(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/convert/kfx"
+	"github.com/faurik/fb2cng/v2/convert/kfx"
 )
 
 // DumpStylesTxt writes style fragments with CSS formatting and usage info to <stem>-styles.txt.

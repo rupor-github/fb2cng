@@ -15,10 +15,10 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/convert/publication"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 const fallbackSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 20">` +

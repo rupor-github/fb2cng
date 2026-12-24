@@ -11,10 +11,10 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/image/math/fixed"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/fb2"
-	imgutil "fbc/utils/images"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/fb2"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 // KVG is inline structured content, not an external SVG media resource. Keep its

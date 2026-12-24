@@ -10,8 +10,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"fbc/css"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/css"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFDefaultMediaStyleParity(t *testing.T) {

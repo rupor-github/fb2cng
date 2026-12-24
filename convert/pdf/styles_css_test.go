@@ -6,7 +6,7 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFStyleResolverAppliesCodeStylesheet(t *testing.T) {

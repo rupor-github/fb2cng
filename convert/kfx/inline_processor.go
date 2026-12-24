@@ -3,8 +3,8 @@ package kfx
 import (
 	"strings"
 
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // SegmentStyle determines the style name for an inline segment.

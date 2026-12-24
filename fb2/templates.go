@@ -9,8 +9,8 @@ import (
 
 	sprig "github.com/go-task/slim-sprig/v3"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 type templateContext struct {

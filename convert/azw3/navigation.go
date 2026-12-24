@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/common"
-	"fbc/convert/publication"
-	"fbc/convert/tocnav"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/convert/tocnav"
 )
 
 type navigationLayout struct {

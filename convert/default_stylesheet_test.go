@@ -7,7 +7,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func TestDefaultDropcapMediaProfiles(t *testing.T) {

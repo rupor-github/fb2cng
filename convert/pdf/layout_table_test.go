@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestCollectTextBlocksKeepsTableAsNativeBlock(t *testing.T) {

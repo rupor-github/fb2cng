@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/utils/debug"
+	"github.com/faurik/fb2cng/v2/utils/debug"
 )
 
 type treeWriter struct {

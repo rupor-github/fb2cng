@@ -8,7 +8,7 @@ import (
 
 	cli "github.com/urfave/cli/v3"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/v2/common"
 )
 
 func TestPreparseInvocationCommand(t *testing.T) {

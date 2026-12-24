@@ -6,9 +6,9 @@ import (
 
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 type unitSummary struct {

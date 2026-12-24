@@ -5,8 +5,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/v2/css"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 type pdfParsedStylesheet struct {
