@@ -7,7 +7,7 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 const (

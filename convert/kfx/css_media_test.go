@@ -10,7 +10,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func TestKFXDefaultMediaStyleParity(t *testing.T) {

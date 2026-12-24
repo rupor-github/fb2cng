@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/v2/content"
 )
 
 type pdfPrintedFootnoteRef struct {

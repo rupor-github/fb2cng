@@ -10,12 +10,12 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/kobo"
-	"github.com/faurik/fb2cng/fb2"
-	"github.com/faurik/fb2cng/state"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/kobo"
+	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/faurik/fb2cng/v2/state"
 )
 
 func setupTestLogger(t *testing.T) *zap.Logger {

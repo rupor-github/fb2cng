@@ -1,6 +1,6 @@
 package target
 
-import "github.com/faurik/fb2cng/common"
+import "github.com/faurik/fb2cng/v2/common"
 
 const (
 	EPUB = "fb2epub"

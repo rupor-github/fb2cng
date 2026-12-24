@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 // PseudoElementContent holds the text content for CSS ::before and ::after pseudo-elements.

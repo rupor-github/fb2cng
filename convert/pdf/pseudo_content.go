@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 type pdfPseudoElementContent struct {

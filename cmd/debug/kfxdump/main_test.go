@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/convert/kfx"
-	"github.com/faurik/fb2cng/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/v2/convert/kfx"
+	"github.com/faurik/fb2cng/v2/convert/kfx/envelope"
 )
 
 func TestCompressedDumpsAndExtraction(t *testing.T) {

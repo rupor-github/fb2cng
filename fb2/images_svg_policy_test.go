@@ -12,8 +12,8 @@ import (
 	"go.uber.org/zap/zaptest"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 func TestExplicitSVGRasterizationLogging(t *testing.T) {

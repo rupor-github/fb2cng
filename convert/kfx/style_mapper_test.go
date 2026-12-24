@@ -3,7 +3,7 @@ package kfx
 import (
 	"testing"
 
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func TestStyleMapperDelegatesToConverter(t *testing.T) {

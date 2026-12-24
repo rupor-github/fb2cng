@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/image/font/sfnt"
 
-	"github.com/faurik/fb2cng/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
 )
 
 func TestSubsetTrueTypeFontKeepsUsedGlyphsAndParses(t *testing.T) {

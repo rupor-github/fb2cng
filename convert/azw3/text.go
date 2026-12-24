@@ -17,8 +17,8 @@ import (
 
 	"github.com/beevik/etree"
 
-	"github.com/faurik/fb2cng/convert/publication"
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 type linkTarget struct {

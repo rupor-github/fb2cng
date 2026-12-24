@@ -1,9 +1,9 @@
 package pdf
 
 import (
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/convert/pdf/structure"
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/convert/pdf/structure"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 type pdfSectionEndVignetteTransfers struct {

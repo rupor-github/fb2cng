@@ -16,11 +16,11 @@ import (
 	"go.uber.org/zap/zaptest"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/pdf/docwriter"
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFSVGForm(t *testing.T) {

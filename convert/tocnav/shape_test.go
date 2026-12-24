@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/v2/common"
 )
 
 func TestShape(t *testing.T) {

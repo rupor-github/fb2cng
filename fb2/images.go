@@ -22,10 +22,10 @@ import (
 	_ "golang.org/x/image/tiff"
 	_ "golang.org/x/image/webp"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/jpegquality"
-	imgutil "github.com/faurik/fb2cng/utils/images"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/jpegquality"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 // Image processing functions for FictionBook.

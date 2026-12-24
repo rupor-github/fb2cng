@@ -18,14 +18,14 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/encoding/charmap"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/metainfo"
-	"github.com/faurik/fb2cng/convert/publication"
-	"github.com/faurik/fb2cng/fb2"
-	"github.com/faurik/fb2cng/misc"
-	imgutil "github.com/faurik/fb2cng/utils/images"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/metainfo"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/faurik/fb2cng/v2/misc"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 type metadataLayout struct {

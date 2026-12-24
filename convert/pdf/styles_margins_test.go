@@ -3,7 +3,7 @@ package pdf
 import (
 	"testing"
 
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFCollapsedBlockStylesApplyContainerVerticalMarginsOnlyAtEdges(t *testing.T) {

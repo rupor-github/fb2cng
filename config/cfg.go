@@ -10,7 +10,7 @@ import (
 
 	"github.com/rupor-github/gencfg"
 
-	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/v2/common"
 )
 
 type DoubleQuoteString string

@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/faurik/fb2cng/utils/filepub"
+	"github.com/faurik/fb2cng/v2/utils/filepub"
 )
 
 func writeOutputFile(path string, overwrite bool, write func(io.Writer) error) error {

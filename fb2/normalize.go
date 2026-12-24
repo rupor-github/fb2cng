@@ -8,8 +8,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 // Normalization functions to prepare parsed book for conversion

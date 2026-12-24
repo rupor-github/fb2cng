@@ -3,8 +3,8 @@ package pdf
 import (
 	"strings"
 
-	"github.com/faurik/fb2cng/convert/pdf/docwriter"
-	"github.com/faurik/fb2cng/convert/pdf/structure"
+	"github.com/faurik/fb2cng/v2/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/v2/convert/pdf/structure"
 )
 
 type pdfOutlines struct {

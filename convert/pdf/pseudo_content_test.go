@@ -7,7 +7,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFPseudoContentDecoratesFootnoteLinks(t *testing.T) {

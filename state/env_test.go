@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest"
 
-	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 func TestContextWithEnv(t *testing.T) {

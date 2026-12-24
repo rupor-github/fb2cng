@@ -11,9 +11,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/faurik/fb2cng/convert/kfx"
-	"github.com/faurik/fb2cng/convert/kfx/envelope"
-	"github.com/faurik/fb2cng/utils/filepub"
+	"github.com/faurik/fb2cng/v2/convert/kfx"
+	"github.com/faurik/fb2cng/v2/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/v2/utils/filepub"
 )
 
 func main() {

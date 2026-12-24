@@ -11,8 +11,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/common"
-	imgutil "github.com/faurik/fb2cng/utils/images"
+	"github.com/faurik/fb2cng/v2/common"
+	imgutil "github.com/faurik/fb2cng/v2/utils/images"
 )
 
 func TestRunDefaultCover(t *testing.T) {

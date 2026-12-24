@@ -7,7 +7,7 @@ import (
 	"strings"
 	"unicode"
 
-	contentText "github.com/faurik/fb2cng/content/text"
+	contentText "github.com/faurik/fb2cng/v2/content/text"
 )
 
 const (

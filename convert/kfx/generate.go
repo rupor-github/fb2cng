@@ -13,13 +13,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/kfx/envelope"
-	"github.com/faurik/fb2cng/css"
-	"github.com/faurik/fb2cng/fb2"
-	"github.com/faurik/fb2cng/misc"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/v2/css"
+	"github.com/faurik/fb2cng/v2/fb2"
+	"github.com/faurik/fb2cng/v2/misc"
 )
 
 // Generate creates the KFX output file.

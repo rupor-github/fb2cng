@@ -12,9 +12,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/publication"
 )
 
 // writeDebugArtifacts describes actual compiler inputs, transformations and frozen

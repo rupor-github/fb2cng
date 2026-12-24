@@ -7,11 +7,11 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/content"
-	"github.com/faurik/fb2cng/convert/internal/publicationtest"
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/content"
+	"github.com/faurik/fb2cng/v2/convert/internal/publicationtest"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestEPUBBacklinkSeparators(t *testing.T) {

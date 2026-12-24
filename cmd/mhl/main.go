@@ -17,9 +17,9 @@ import (
 	"syscall"
 	"time"
 
-	mhlconfig "github.com/faurik/fb2cng/cmd/mhl/internal/config"
-	mhltarget "github.com/faurik/fb2cng/cmd/mhl/internal/target"
-	"github.com/faurik/fb2cng/misc"
+	mhlconfig "github.com/faurik/fb2cng/v2/cmd/mhl/internal/config"
+	mhltarget "github.com/faurik/fb2cng/v2/cmd/mhl/internal/target"
+	"github.com/faurik/fb2cng/v2/misc"
 )
 
 // In MHL

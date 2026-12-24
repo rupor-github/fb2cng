@@ -6,7 +6,7 @@ import (
 
 	"github.com/beevik/etree"
 
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // AddSequences writes EPUB3 collection metadata for every sequence, preserving

@@ -19,7 +19,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest/observer"
 
-	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 const azw3IntegrationID = "bdd401d4-f999-4a19-b69d-54a86631bfe7"

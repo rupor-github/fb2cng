@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestPDFTypographyValidationFixtureShapesKerningLigaturesAndCombiningMarks(t *testing.T) {

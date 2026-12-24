@@ -16,8 +16,8 @@ import (
 	"golang.org/x/image/bmp"
 	"golang.org/x/image/tiff"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/config"
 )
 
 func TestRasterFormatJPEG(t *testing.T) {

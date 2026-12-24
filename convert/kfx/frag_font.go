@@ -7,8 +7,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/css"
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/css"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 // FontInfo contains metadata about embedded fonts for use in KFX generation.

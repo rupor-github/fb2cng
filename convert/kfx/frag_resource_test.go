@@ -5,8 +5,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/faurik/fb2cng/config"
-	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/v2/config"
+	"github.com/faurik/fb2cng/v2/fb2"
 )
 
 func TestNextResourceLocationIndexUsesHighestRawMediaLocation(t *testing.T) {

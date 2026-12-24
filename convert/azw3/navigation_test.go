@@ -18,9 +18,9 @@ import (
 	"github.com/beevik/etree"
 	"golang.org/x/net/html"
 
-	"github.com/faurik/fb2cng/common"
-	"github.com/faurik/fb2cng/convert/publication"
-	"github.com/faurik/fb2cng/convert/tocnav"
+	"github.com/faurik/fb2cng/v2/common"
+	"github.com/faurik/fb2cng/v2/convert/publication"
+	"github.com/faurik/fb2cng/v2/convert/tocnav"
 )
 
 func navigationTestPublication(t *testing.T) *publication.Publication {

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/v2/common"
 )
 
 func TestArtifactTemplatesOutputDirectory(t *testing.T) {

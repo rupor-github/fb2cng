@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/v2/css"
 )
 
 func TestResolveKF8Media(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/faurik/fb2cng/convert/kfx"
-	"github.com/faurik/fb2cng/utils/debug"
+	"github.com/faurik/fb2cng/v2/convert/kfx"
+	"github.com/faurik/fb2cng/v2/utils/debug"
 )
 
 // DumpMarginsTxt writes the vertical margin tree to <stem>-margins.txt.
