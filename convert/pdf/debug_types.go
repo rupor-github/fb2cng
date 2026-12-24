@@ -1,6 +1,6 @@
 package pdf
 
-import "fbc/convert/pdf/structure"
+import "github.com/faurik/fb2cng/convert/pdf/structure"
 
 type pdfDebugStructurePlan struct {
 	Units     []pdfDebugStructureUnit     `json:"units"`

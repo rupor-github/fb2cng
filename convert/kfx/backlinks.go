@@ -4,7 +4,7 @@ import (
 	"slices"
 	"sort"
 
-	"fbc/content"
+	"github.com/faurik/fb2cng/content"
 )
 
 func resolveKFXBacklinkLocations(

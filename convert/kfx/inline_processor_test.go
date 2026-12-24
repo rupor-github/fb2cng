@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestSegmentStyle_BasicTypes(t *testing.T) {

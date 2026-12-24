@@ -8,10 +8,10 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
 )
 
 // Result identifies the final files published by a successful conversion.

@@ -6,7 +6,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 func (m *StyleMapper) applyStyleMapCSS(sel css.Selector, props map[string]css.Value) map[string]css.Value {

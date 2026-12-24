@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // addTitleAsHeading creates a single combined content entry for multi-paragraph titles.

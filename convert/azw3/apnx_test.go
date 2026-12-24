@@ -26,9 +26,9 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
 )
 
 type testAPNX struct {

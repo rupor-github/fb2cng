@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 func TestBuildNavEntries_UntitledWrapperPromotesChildren(t *testing.T) {

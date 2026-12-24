@@ -9,8 +9,8 @@ import (
 
 	"github.com/amazon-ion/ion-go/ion"
 
-	"fbc/convert/kfx"
-	"fbc/utils/debug"
+	"github.com/faurik/fb2cng/convert/kfx"
+	"github.com/faurik/fb2cng/utils/debug"
 )
 
 // DumpStorylineTxt writes expanded storyline fragments to <stem>-storyline.txt.

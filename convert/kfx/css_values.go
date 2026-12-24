@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 // ConvertFontWeight converts CSS font-weight values to KFX symbols.

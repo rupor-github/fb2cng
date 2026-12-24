@@ -9,8 +9,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/config"
-	"fbc/content"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
 )
 
 const (

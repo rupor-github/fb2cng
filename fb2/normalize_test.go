@@ -7,8 +7,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 func TestNormalizeFootnotes(t *testing.T) {

@@ -8,7 +8,7 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 
-	"fbc/content/text"
+	"github.com/faurik/fb2cng/content/text"
 )
 
 // Renderer owns one build's sentence tokenizer and document-local span numbering.

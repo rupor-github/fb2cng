@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	imgutil "fbc/utils/images"
+	imgutil "github.com/faurik/fb2cng/utils/images"
 )
 
 func TestDefaultVignettesRasterize(t *testing.T) {

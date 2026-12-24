@@ -9,11 +9,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/fb2"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/state"
 )
 
 // buildOutputPath returns constructed output file path/name based on various

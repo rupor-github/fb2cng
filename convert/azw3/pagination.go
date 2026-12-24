@@ -13,7 +13,7 @@ import (
 	parse "github.com/tdewolff/parse/v2"
 	csslex "github.com/tdewolff/parse/v2/css"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 type paginationDeclaration struct {

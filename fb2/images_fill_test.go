@@ -8,8 +8,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 func TestCoverFill(t *testing.T) {

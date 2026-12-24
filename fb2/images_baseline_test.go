@@ -11,8 +11,8 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest/observer"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 func TestBaselineJPEG(t *testing.T) {

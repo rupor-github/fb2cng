@@ -15,11 +15,11 @@ import (
 	cli "github.com/urfave/cli/v3"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/convert"
-	"fbc/misc"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/convert"
+	"github.com/faurik/fb2cng/misc"
+	"github.com/faurik/fb2cng/state"
 )
 
 // initializeAppContext prepares application context before command execution but

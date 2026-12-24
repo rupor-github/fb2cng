@@ -15,8 +15,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/config"
-	"fbc/convert/publication"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/convert/publication"
 )
 
 // apnxLayout is a planned sidecar, not a published file. Final book/sidecar

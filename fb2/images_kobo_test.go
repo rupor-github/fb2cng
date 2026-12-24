@@ -9,8 +9,8 @@ import (
 	"golang.org/x/image/bmp"
 	"golang.org/x/image/tiff"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 func TestFictionBook_PrepareImagesForKobo_PreservesSupportedFormats(t *testing.T) {

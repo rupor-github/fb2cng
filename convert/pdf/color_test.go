@@ -3,7 +3,7 @@ package pdf
 import (
 	"testing"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 func TestPDFCSSColor(t *testing.T) {

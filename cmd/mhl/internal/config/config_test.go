@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 func TestLoad(t *testing.T) {

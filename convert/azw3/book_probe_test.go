@@ -13,11 +13,11 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/state"
 )
 
 func TestCompleteFB2Book(t *testing.T) {

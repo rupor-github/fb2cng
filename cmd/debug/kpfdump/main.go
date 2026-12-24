@@ -23,8 +23,8 @@ import (
 	"zombiezen.com/go/sqlite"
 	"zombiezen.com/go/sqlite/sqlitex"
 
-	"fbc/cmd/debug/internal/dumputil"
-	"fbc/convert/kfx"
+	"github.com/faurik/fb2cng/cmd/debug/internal/dumputil"
+	"github.com/faurik/fb2cng/convert/kfx"
 )
 
 const (

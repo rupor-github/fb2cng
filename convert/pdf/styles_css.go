@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 var pdfCSSInitialStyleProperties = map[string]struct{}{

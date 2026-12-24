@@ -6,7 +6,7 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestAddSequences(t *testing.T) {

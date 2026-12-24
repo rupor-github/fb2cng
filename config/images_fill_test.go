@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 func TestLoadConfiguration_CoverFill(t *testing.T) {

@@ -6,7 +6,7 @@ import (
 
 	"golang.org/x/text/language"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 // Type definitions for FictionBook2 format structures.

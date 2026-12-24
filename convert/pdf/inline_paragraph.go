@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	contentText "fbc/content/text"
+	contentText "github.com/faurik/fb2cng/content/text"
 )
 
 const (

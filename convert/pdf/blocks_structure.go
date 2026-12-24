@@ -4,10 +4,10 @@ import (
 	"slices"
 	"strings"
 
-	"fbc/common"
-	"fbc/content"
-	contentText "fbc/content/text"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
+	contentText "github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func appendBodyIntroBlocks(blocks *[]pdfTextBlock, c *content.Content, body *fb2.Body, includeImage bool) {

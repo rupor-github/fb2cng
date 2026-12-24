@@ -7,8 +7,8 @@ import (
 
 	cli "github.com/urfave/cli/v3"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 // artifactTemplateValues builds the context used only for log/report destination

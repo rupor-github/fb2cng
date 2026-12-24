@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
-	"fbc/content"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
 )
 
 func TestLayoutPDFPagesAppliesPageLocalPrintedFootnoteReferenceLabels(t *testing.T) {

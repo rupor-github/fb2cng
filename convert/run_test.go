@@ -18,9 +18,9 @@ import (
 	"golang.org/x/text/encoding/unicode/utf32"
 	"golang.org/x/text/transform"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/state"
 )
 
 const (

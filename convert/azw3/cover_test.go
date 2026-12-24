@@ -7,9 +7,9 @@ import (
 	"reflect"
 	"testing"
 
-	"fbc/common"
-	"fbc/content"
-	"fbc/convert/publication"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
 )
 
 func TestPrepareCoverPublication(t *testing.T) {

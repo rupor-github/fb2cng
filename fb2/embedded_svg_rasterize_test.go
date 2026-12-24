@@ -4,7 +4,7 @@ import (
 	"image"
 	"testing"
 
-	imgutil "fbc/utils/images"
+	imgutil "github.com/faurik/fb2cng/utils/images"
 )
 
 func TestEmbeddedSVGPlaceholdersRasterize(t *testing.T) {

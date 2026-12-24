@@ -18,8 +18,8 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/convert/publication"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func resourceTestPublication(t *testing.T) (*publication.Publication, []byte) {

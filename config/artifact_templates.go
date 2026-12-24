@@ -11,8 +11,8 @@ import (
 
 	sprig "github.com/go-task/slim-sprig/v3"
 
-	"fbc/common"
-	"fbc/misc"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/misc"
 )
 
 const (

@@ -9,11 +9,11 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/pdf/docwriter"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestInfoDictionaryIncludesSubjectAndKeywords(t *testing.T) {

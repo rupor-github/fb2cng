@@ -10,9 +10,9 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/cases"
 
-	"fbc/common"
-	"fbc/content/text"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // Chapter describes a rendered document or a navigation-only entry into one.

@@ -4,7 +4,7 @@ import (
 	"math"
 	"testing"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestEffectiveParagraphLineHeightClampsToFontSize(t *testing.T) {

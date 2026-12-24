@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 func firstNonEmpty(primary string, rest ...string) string {

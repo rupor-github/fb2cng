@@ -10,12 +10,12 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 
-	"fbc/config"
-	"fbc/content"
-	contenttext "fbc/content/text"
-	"fbc/convert/metainfo"
-	"fbc/convert/pdf/docwriter"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	contenttext "github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/convert/metainfo"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 type pdfXMPDocumentMetadata struct {

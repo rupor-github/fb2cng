@@ -16,8 +16,8 @@ import (
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest/observer"
 
-	"fbc/convert/pdf/docwriter"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestShapeTextAndFontResourceObjects(t *testing.T) {

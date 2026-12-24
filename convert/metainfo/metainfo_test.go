@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestKindleIssueDate(t *testing.T) {

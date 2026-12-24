@@ -3,7 +3,7 @@ package pdf
 import (
 	"slices"
 
-	"fbc/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
 )
 
 func pdfDebugFonts(resources []pdfFontResource) []pdfDebugFont {

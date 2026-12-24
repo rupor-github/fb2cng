@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/state"
 )
 
 func TestPrepareUsesFixedBookArtifactNames(t *testing.T) {

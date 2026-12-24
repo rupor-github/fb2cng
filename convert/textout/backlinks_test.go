@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestMarkdownBacklinkTemplateModes(t *testing.T) {

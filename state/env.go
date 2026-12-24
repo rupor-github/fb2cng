@@ -8,8 +8,8 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/encoding"
 
-	"fbc/common"
-	"fbc/config"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
 )
 
 type envKey struct{}

@@ -14,8 +14,8 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/convert/publication"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func svgTestPublication(t *testing.T) *publication.Publication {

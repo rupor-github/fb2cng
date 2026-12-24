@@ -10,11 +10,11 @@ import (
 	"go.uber.org/zap/zaptest"
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/fb2"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/state"
 )
 
 func setupTestEnvForOutputPath(t *testing.T, noDirs bool, transliterate bool, format common.OutputFmt, template string) *state.LocalEnv {

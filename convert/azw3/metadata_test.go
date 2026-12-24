@@ -22,12 +22,12 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
-	"fbc/convert/tocnav"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/convert/tocnav"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func metadataTestContent() (*content.Content, *config.DocumentConfig) {

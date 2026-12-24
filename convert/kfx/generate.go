@@ -13,13 +13,13 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/kfx/envelope"
-	"fbc/css"
-	"fbc/fb2"
-	"fbc/misc"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/misc"
 )
 
 // Generate creates the KFX output file.

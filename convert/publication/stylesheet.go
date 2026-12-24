@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"fbc/css"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // Stylesheet contains combined CSS and its resources in source stylesheet order.

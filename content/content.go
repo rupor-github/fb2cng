@@ -22,12 +22,12 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/net/html/charset"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content/text"
-	"fbc/fb2"
-	"fbc/misc"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/misc"
+	"github.com/faurik/fb2cng/state"
 )
 
 // BackLinkRef tracks a single reference to a footnote for generating back-links

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/common"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/state"
 )
 
 func TestPrepareNoCover(t *testing.T) {

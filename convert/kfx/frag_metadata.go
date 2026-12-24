@@ -4,12 +4,12 @@ import (
 	"go.uber.org/zap"
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/metainfo"
-	"fbc/fb2"
-	"fbc/misc"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/metainfo"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/misc"
 )
 
 // BuildMetadata creates the $258 metadata fragment from content.

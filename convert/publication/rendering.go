@@ -3,8 +3,8 @@ package publication
 import (
 	"github.com/beevik/etree"
 
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // Options selects syntax and optional adapter-owned rendering behavior. The

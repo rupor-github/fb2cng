@@ -3,10 +3,10 @@ package kfx
 import (
 	"fmt"
 
-	"fbc/common"
-	"fbc/content"
-	"fbc/convert/tocnav"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/tocnav"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // BuildNavigation creates a $389 book_navigation fragment from TOC entries.

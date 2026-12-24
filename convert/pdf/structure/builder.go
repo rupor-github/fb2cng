@@ -4,9 +4,9 @@ import (
 	"errors"
 	"fmt"
 
-	"fbc/common"
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // BuildPlan converts normalized content into a renderer-neutral structural plan.

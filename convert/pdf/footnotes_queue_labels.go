@@ -4,7 +4,7 @@ import (
 	"slices"
 	"strings"
 
-	"fbc/content"
+	"github.com/faurik/fb2cng/content"
 )
 
 func applyPDFPrintedFootnoteQueueReferenceLabels(

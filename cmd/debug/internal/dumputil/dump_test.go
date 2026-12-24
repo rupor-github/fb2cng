@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"fbc/convert/kfx"
+	"github.com/faurik/fb2cng/convert/kfx"
 )
 
 func resourceContainer(t *testing.T, name string) *kfx.Container {

@@ -3,7 +3,7 @@ package pdf
 import (
 	"strings"
 
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 type pdfTableLayout struct {

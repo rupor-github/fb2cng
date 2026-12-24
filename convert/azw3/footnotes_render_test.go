@@ -7,11 +7,11 @@ import (
 	"github.com/beevik/etree"
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/convert/internal/publicationtest"
-	"fbc/convert/publication"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/convert/internal/publicationtest"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func assertRenderedPublicationLinks(t *testing.T, pub *publication.Publication) {

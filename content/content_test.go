@@ -19,10 +19,10 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/fb2"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/state"
 )
 
 // Helper functions for test image creation

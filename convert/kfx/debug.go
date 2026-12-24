@@ -8,7 +8,7 @@ import (
 
 	"github.com/amazon-ion/ion-go/ion"
 
-	"fbc/utils/debug"
+	"github.com/faurik/fb2cng/utils/debug"
 )
 
 // StatsString returns a compact, stats-only representation of the container.

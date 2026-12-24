@@ -9,8 +9,8 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/config"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 // imageResourceInfo holds image resource information including dimensions.

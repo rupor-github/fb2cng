@@ -16,12 +16,12 @@ import (
 	"go.uber.org/zap/zaptest"
 	"golang.org/x/text/language"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
-	"fbc/fb2"
-	"fbc/state"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/state"
 )
 
 func setupTestLogger(t *testing.T) *zap.Logger {

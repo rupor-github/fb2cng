@@ -13,13 +13,13 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/metainfo"
-	"fbc/convert/pdf/structure"
-	"fbc/convert/tocnav"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/metainfo"
+	"github.com/faurik/fb2cng/convert/pdf/structure"
+	"github.com/faurik/fb2cng/convert/tocnav"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 type formatKind int

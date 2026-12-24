@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 // HTMLKey identifies a stylemap entry trigger: tag + attribute + optional value/unit.

@@ -5,12 +5,12 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/common"
-	"fbc/content"
-	"fbc/content/text"
-	"fbc/convert/publication"
-	"fbc/css"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/convert/publication"
+	"github.com/faurik/fb2cng/css"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func publicationOptions() publication.Options {

@@ -10,9 +10,9 @@ import (
 	"os/signal"
 	"time"
 
-	"fbc/cmd/debug/internal/dumputil"
-	"fbc/convert/kfx"
-	"fbc/convert/kfx/envelope"
+	"github.com/faurik/fb2cng/cmd/debug/internal/dumputil"
+	"github.com/faurik/fb2cng/convert/kfx"
+	"github.com/faurik/fb2cng/convert/kfx/envelope"
 )
 
 func main() {

@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"testing"
 
-	"fbc/common"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func TestPDFPrintedFootnotePageRefsDedupesMainRefsAndSkipsNestedLinks(t *testing.T) {

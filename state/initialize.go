@@ -4,7 +4,7 @@ import (
 	"embed"
 	"time"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 //go:embed vignettes/*.svg

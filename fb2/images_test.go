@@ -15,9 +15,9 @@ import (
 	"go.uber.org/zap"
 	"go.uber.org/zap/zaptest"
 
-	"fbc/common"
-	"fbc/config"
-	imgutil "fbc/utils/images"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	imgutil "github.com/faurik/fb2cng/utils/images"
 )
 
 // createTestJPEG creates a simple JPEG image for testing

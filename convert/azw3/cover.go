@@ -10,10 +10,10 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/publication"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/publication"
 )
 
 // prepareCoverPublication keeps ordinary raster covers outside KF8's main text,

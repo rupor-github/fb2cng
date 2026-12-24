@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"fbc/config"
-	"fbc/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
 )
 
 // pdfPageFrameNearlyWhite is the shared R, G, and B component of the page frame.

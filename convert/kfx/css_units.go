@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 // CSSValueToKFX converts a CSS value with units to KFX dimension representation.

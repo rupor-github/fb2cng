@@ -9,7 +9,7 @@ import (
 
 	"github.com/beevik/etree"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 // lowerSVGResources resolves SVG dependencies after all embed/flow numbers have

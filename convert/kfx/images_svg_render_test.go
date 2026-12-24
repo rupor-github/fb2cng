@@ -15,14 +15,14 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	"fbc/convert/pdf"
-	"fbc/fb2"
-	"fbc/misc"
-	"fbc/state"
-	imgutil "fbc/utils/images"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/convert/pdf"
+	"github.com/faurik/fb2cng/fb2"
+	"github.com/faurik/fb2cng/misc"
+	"github.com/faurik/fb2cng/state"
+	imgutil "github.com/faurik/fb2cng/utils/images"
 )
 
 // These probes deliberately bypass the production capability gate. A book that

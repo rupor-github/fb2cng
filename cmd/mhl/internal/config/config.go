@@ -9,7 +9,7 @@ import (
 
 	"github.com/rupor-github/gencfg"
 
-	"fbc/common"
+	"github.com/faurik/fb2cng/common"
 )
 
 type Config struct {

@@ -14,7 +14,7 @@ import (
 
 	"github.com/h2non/filetype"
 
-	"fbc/convert/kfx"
+	"github.com/faurik/fb2cng/convert/kfx"
 )
 
 // DumpDumpTxt writes a full fragment dump to <stem>-dump.txt.

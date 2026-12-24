@@ -5,7 +5,7 @@ import (
 
 	"go.uber.org/zap"
 
-	"fbc/css"
+	"github.com/faurik/fb2cng/css"
 )
 
 func TestParseCSSContent(t *testing.T) {

@@ -5,11 +5,11 @@ import (
 	"slices"
 	"strings"
 
-	"fbc/common"
-	"fbc/config"
-	"fbc/content"
-	contentText "fbc/content/text"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/common"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	contentText "github.com/faurik/fb2cng/content/text"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 func pdfPrintedFootnotesEnabled(c *content.Content) bool {

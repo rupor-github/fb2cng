@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"fbc/convert/pdf/docwriter"
-	"fbc/css"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/css"
 )
 
 type pdfColor struct {

@@ -21,7 +21,7 @@ import (
 	"golang.org/x/image/font/sfnt"
 	"golang.org/x/image/math/fixed"
 
-	"fbc/convert/pdf/docwriter"
+	"github.com/faurik/fb2cng/convert/pdf/docwriter"
 )
 
 type pdfFontKey struct {

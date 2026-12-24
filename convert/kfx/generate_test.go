@@ -7,9 +7,9 @@ import (
 
 	"go.uber.org/zap/zaptest"
 
-	"fbc/config"
-	"fbc/content"
-	"fbc/fb2"
+	"github.com/faurik/fb2cng/config"
+	"github.com/faurik/fb2cng/content"
+	"github.com/faurik/fb2cng/fb2"
 )
 
 type cancelAfterNErrContext struct {
