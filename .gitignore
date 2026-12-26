@@ -21,6 +21,7 @@
 /build_*/
 /release/
 /release_*/
+/web/node_modules/
 **/__pycache__/*
 **/*-bcRawMedia/
 misc/version.go

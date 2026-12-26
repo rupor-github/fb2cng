@@ -69,6 +69,47 @@ tasks:
           echo
           go test -mod=mod -coverprofile='{{.TEST_DIR}}/test_{{replace "/" "_" (clean .ITEM)}}_coverage.out' {{.CLI_ARGS}} '{{.ITEM}}'
 
+  web-build:
+    desc: Build the static browser converter under build/site/fb2cng
+    platforms: [linux]
+    vars:
+      SITE: '{{.DEV_BUILD_DIR}}/site/fb2cng'
+      FBC: '{{.DEV_BUILD_DIR}}/release/{{.PRJ_NAME}}'
+    deps:
+      - task: build-fbc-release
+        vars: {GOOS: 'linux', GOARCH: '{{ARCH}}', TARGET: '{{.FBC}}'}
+    cmds:
+      - mkdir -p '{{.SITE}}'
+      - GOOS=js GOARCH=wasm CGO_ENABLED=0 go build -mod=mod -trimpath -ldflags='-s -w' -o '{{.SITE}}/fbc.wasm' ./cmd/fbc-web
+      - cp "$(go env GOROOT)/lib/wasm/wasm_exec.js" '{{.SITE}}/'
+      - '{{.FBC}} dumpconfig --default "{{.SITE}}/defaults.yaml"'
+      - npm --prefix web ci --ignore-scripts
+      - |
+        node --input-type=module -e '
+          import { execFileSync } from "node:child_process";
+          import { readFileSync, writeFileSync } from "node:fs";
+          import { describeSettings } from "./web/settings.js";
+          const [site, fbc] = process.argv.slice(1);
+          describeSettings(readFileSync(`${site}/defaults.yaml`, "utf8"));
+          const build = execFileSync(fbc, ["--version"], { encoding: "utf8" }).trim()
+            .replace(/^fbc version /, "")
+            .replace(/ : ([0-9a-f]{12})[0-9a-f]+(\*?)$/, " · build $1$2");
+          const escaped = build.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+          const page = readFileSync("web/index.html", "utf8").replace("<!-- FBC_BUILD -->", () => escaped);
+          writeFileSync(`${site}/index.html`, page);
+        ' '{{.SITE}}' '{{.FBC}}'
+      - npm --prefix web run build
+      - cp web/style.css LICENSE '{{.SITE}}/'
+      - cp "$(go env GOROOT)/LICENSE" '{{.SITE}}/go-LICENSE'
+      - |
+        find web/node_modules -iname 'license*' -o -iname 'copying*' |
+          sort | while IFS= read -r file; do
+            if [ -f "$file" ]; then
+              printf '\n%s\n\n' "${file#web/node_modules/}"
+              cat "$file"
+            fi
+          done > '{{.SITE}}/licenses.txt'
+
   fuzz:
     desc: |
       Runs KFX envelope, Ion, and CONT round-trip fuzz targets sequentially without coverage profiles.
@@ -132,7 +173,6 @@ tasks:
   release:
     desc: Cross-builds release for all supported platforms
     platforms: [linux]
-    deps: [generate-project-version, get-dictionaries, get-sentences, get-pdf-fonts, generate-enums]
     cmds:
       - mkdir -p '{{.REL_BUILD_DIR}}'
       - for:
@@ -155,8 +195,8 @@ tasks:
     cmds:
       - mkdir -p {{.BUILD_DIR}}
       - defer: rm -rf {{.BUILD_DIR}}
-      - task: go-build
-        vars: {GOOS: '{{.GOOS}}', GOARCH: '{{.GOARCH}}', CGO_ENABLED: '0', FLAGS: 'release', PACKAGE: './cmd/{{.PRJ_NAME}}', TARGET: '{{.BUILD_DIR}}/{{.PRJ_NAME}}{{.SUFFIX}}'}
+      - task: build-fbc-release
+        vars: {GOOS: '{{.GOOS}}', GOARCH: '{{.GOARCH}}', TARGET: '{{.BUILD_DIR}}/{{.PRJ_NAME}}{{.SUFFIX}}'}
       - task: go-build
         if: '{{eq .GOOS "windows"}}'
         vars: {GOOS: '{{.GOOS}}', GOARCH: '{{.GOARCH}}', CGO_ENABLED: '0', FLAGS: 'release', PACKAGE: './cmd/mhl', TARGET: '{{.BUILD_DIR}}/mhl-connector{{.SUFFIX}}'}
@@ -164,6 +204,16 @@ tasks:
       - 7z a -r -bd -bso0 -tzip {{.REL_NAME}} ./{{.BUILD_DIR}}/*
     status:
       - test -f '{{.REL_NAME}}.zip'
+
+  build-fbc-release:
+    internal: true
+    desc: Build the fbc release binary for the requested platform
+    requires:
+      vars: [GOOS, GOARCH, TARGET]
+    deps: [generate-project-version, get-dictionaries, get-sentences, get-pdf-fonts, generate-enums]
+    cmds:
+      - task: go-build
+        vars: {GOOS: '{{.GOOS}}', GOARCH: '{{.GOARCH}}', CGO_ENABLED: '0', FLAGS: 'release', PACKAGE: './cmd/{{.PRJ_NAME}}', TARGET: '{{.TARGET}}'}
 
   get-dictionaries:
     internal: true

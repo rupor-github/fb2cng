@@ -293,8 +293,8 @@ func TestProcessOutputFile_SingleFileWritesExactPath(t *testing.T) {
 	}
 	outputFile := filepath.Join(tmpDir, "flibrary-output.epub")
 
-	if err := processOutputFile(ctx, testFile, outputFile, common.OutputFmtEpub3, logger); err != nil {
-		t.Fatalf("processOutputFile() error = %v", err)
+	if err := processSingleBook(ctx, testFile, "", common.OutputFmtEpub3, processBookOptions{OutputFile: outputFile}, logger); err != nil {
+		t.Fatalf("processSingleBook() error = %v", err)
 	}
 	if _, err := os.Stat(outputFile); err != nil {
 		t.Fatalf("expected exact output file to be created: %v", err)
@@ -321,14 +321,14 @@ func TestProcessOutputFile_LongBasenames(t *testing.T) {
 			}
 			dstDir := t.TempDir()
 			output := filepath.Join(dstDir, test.basename)
-			if err := processOutputFile(ctx, source, output, common.OutputFmtTxt, env.Log); err != nil {
+			if err := processSingleBook(ctx, source, "", common.OutputFmtTxt, processBookOptions{OutputFile: output}, env.Log); err != nil {
 				t.Fatalf("convert to long output basename: %v", err)
 			}
 			original, err := os.ReadFile(output)
 			if err != nil || !bytes.Contains(original, []byte("Content")) {
 				t.Fatalf("unexpected converted output: %q, err=%v", original, err)
 			}
-			if err := processOutputFile(ctx, source, output, common.OutputFmtTxt, env.Log); err == nil {
+			if err := processSingleBook(ctx, source, "", common.OutputFmtTxt, processBookOptions{OutputFile: output}, env.Log); err == nil {
 				t.Fatal("overwrote existing output without overwrite flag")
 			}
 			actual, err := os.ReadFile(output)
@@ -340,7 +340,7 @@ func TestProcessOutputFile_LongBasenames(t *testing.T) {
 			if err := os.WriteFile(source, []byte(updated), 0644); err != nil {
 				t.Fatal(err)
 			}
-			if err := processOutputFile(ctx, source, output, common.OutputFmtTxt, env.Log); err != nil {
+			if err := processSingleBook(ctx, source, "", common.OutputFmtTxt, processBookOptions{OutputFile: output}, env.Log); err != nil {
 				t.Fatalf("overwrite long output basename: %v", err)
 			}
 			actual, err = os.ReadFile(output)
@@ -369,7 +369,7 @@ func TestProcessOutputFile_RespectsOverwrite(t *testing.T) {
 		t.Fatalf("create existing output: %v", err)
 	}
 
-	err := processOutputFile(ctx, testFile, outputFile, common.OutputFmtEpub3, logger)
+	err := processSingleBook(ctx, testFile, "", common.OutputFmtEpub3, processBookOptions{OutputFile: outputFile}, logger)
 	if err == nil || !strings.Contains(err.Error(), "output file already exists") {
 		t.Fatalf("expected existing output error, got %v", err)
 	}
@@ -379,7 +379,8 @@ func TestProcessOutputFile_RejectsDirectory(t *testing.T) {
 	ctx, _ := setupTestEnv(t)
 	logger := zaptest.NewLogger(t, zaptest.WrapOptions(zap.AddCaller(), zap.AddCallerSkip(1)))
 
-	err := processOutputFile(ctx, t.TempDir(), filepath.Join(t.TempDir(), "book.epub"), common.OutputFmtEpub3, logger)
+	opts := processBookOptions{OutputFile: filepath.Join(t.TempDir(), "book.epub")}
+	err := processSingleBook(ctx, t.TempDir(), "", common.OutputFmtEpub3, opts, logger)
 	if err == nil || !strings.Contains(err.Error(), "not a directory") {
 		t.Fatalf("expected directory rejection, got %v", err)
 	}
@@ -442,7 +443,8 @@ func TestProcessOutputFile_ArchivePathMustResolveToOneBook(t *testing.T) {
 		zipTestFile{name: "two.fb2", data: []byte(minimalFB2Content)},
 	)
 
-	err := processOutputFile(ctx, zipPath, filepath.Join(tmpDir, "book.epub"), common.OutputFmtEpub3, logger)
+	opts := processBookOptions{OutputFile: filepath.Join(tmpDir, "book.epub")}
+	err := processSingleBook(ctx, zipPath, "", common.OutputFmtEpub3, opts, logger)
 	if err == nil || !strings.Contains(err.Error(), "requires archive SOURCE to resolve to one FB2 book") {
 		t.Fatalf("expected multiple archived books error, got %v", err)
 	}
@@ -457,8 +459,9 @@ func TestProcessOutputFile_ArchiveSingleBookWritesExactPath(t *testing.T) {
 	writeZipTestFiles(t, zipPath, zipTestFile{name: "nested/book.fb2", data: []byte(minimalFB2Content)})
 	outputFile := filepath.Join(tmpDir, "from-archive.epub")
 
-	if err := processOutputFile(ctx, zipPath+string(filepath.Separator)+"nested/book.fb2", outputFile, common.OutputFmtEpub3, logger); err != nil {
-		t.Fatalf("processOutputFile() archive error = %v", err)
+	source := filepath.Join(zipPath, "nested", "book.fb2")
+	if err := processSingleBook(ctx, source, "", common.OutputFmtEpub3, processBookOptions{OutputFile: outputFile}, logger); err != nil {
+		t.Fatalf("processSingleBook() archive error = %v", err)
 	}
 	if _, err := os.Stat(outputFile); err != nil {
 		t.Fatalf("expected exact archive output file to be created: %v", err)

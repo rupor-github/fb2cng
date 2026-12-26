@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  font: 100%/1.55 system-ui, sans-serif;
+  --accent: light-dark(#0759ad, #96cafe);
+  --border: light-dark(#bcc8d3, #576473);
+  --panel: light-dark(#f2f6fa, #19212b);
+}
+body { margin: 0 auto; padding: 1.25rem; max-width: 56rem; }
+h1, h2, p { margin-block: 0 .65rem; }
+a { color: var(--accent); }
+.app-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-bottom: .75rem; }
+.app-heading h1, .app-version { margin: 0; }
+.app-version { font-size: .9rem; padding: .2rem .55rem; border: 1px solid var(--border); border-radius: .35rem; overflow-wrap: anywhere; }
+.local-notice { padding: .65rem .85rem; margin-bottom: .6rem; border-inline-start: .25rem solid var(--accent); background: var(--panel); }
+.local-notice strong { color: var(--accent); font-size: 1.1rem; }
+.local-notice p { margin: .15rem 0 0; }
+nav { display: flex; gap: 1.25rem; padding-block: .5rem; border-bottom: 1px solid var(--border); }
+[aria-current="page"] { font-weight: bold; }
+main { margin-block: 1rem; }
+label { display: block; }
+input, select, textarea, button { font: inherit; }
+input:not([type="checkbox"]), select, textarea { display: block; max-width: 100%; }
+input:is(:not([type]), [type="text"], [type="number"], [type="search"]), select { box-sizing: border-box; min-block-size: 2.25rem; }
+button, .button { cursor: pointer; padding: .3rem .65rem; }
+button:disabled { cursor: default; }
+.dropzone, details, pre { border: 1px solid var(--border); border-radius: .35rem; padding: .7rem; margin-block: .75rem; }
+.dropzone { border-style: dashed; background: var(--panel); }
+.dropzone.is-dragging { border-color: var(--accent); outline: 2px solid var(--accent); }
+summary { cursor: pointer; }
+.fields, .actions { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; align-items: end; margin-block: .75rem; }
+.checkbox { padding-bottom: .2rem; }
+.option { padding: .45rem 0; border-bottom: 1px solid var(--border); }
+.option:last-child { border-bottom: 0; }
+.option-checkbox { display: flex; align-items: center; gap: .5rem; width: fit-content; cursor: pointer; }
+.option-checkbox input { flex: none; margin: 0; }
+.option-select { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; }
+.option.changed label { color: var(--accent); font-weight: 600; }
+.option button { margin: .25rem .5rem .1rem 0; }
+.option-editor-header { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; margin-bottom: .3rem; }
+.option-editor-header button { font-size: .875rem; margin: 0; padding: .1rem .45rem; }
+.option > textarea { max-block-size: 70vh; resize: vertical; }
+.option-description, .option-help { font-size: .925rem; margin: .35rem 0 0; overflow-wrap: anywhere; }
+.option-description p { margin: 0; }
+.section-description { font-size: .925rem; padding: .55rem .85rem; margin: .4rem 0 .55rem; background: var(--panel); overflow-wrap: anywhere; }
+.help-note { color: var(--accent); font-style: italic; }
+.help-list-name { color: var(--accent); }
+.option-help { padding: 0; border: 0; }
+.option-help summary { color: var(--accent); width: fit-content; }
+.option-help-body { margin-top: .4rem; padding: .65rem .85rem; background: var(--panel); border-inline-start: 2px solid var(--border); }
+:is(.option-help-body, .section-description) :is(h3, h4) { font-size: 1em; margin-block: .8em .3em; }
+:is(.option-help-body, .section-description) :is(ul, ol) { margin-block: .4em .75em; padding-inline-start: 1.35em; }
+:is(.option-help-body, .section-description) pre { white-space: pre; }
+:is(.option-help-body, .section-description) > :first-child { margin-top: 0; }
+:is(.option-help-body, .section-description) > :last-child { margin-bottom: 0; }
+.option > input:not([type="checkbox"]), textarea { box-sizing: border-box; width: 100%; }
+textarea, pre { font-family: ui-monospace, monospace; }
+pre { overflow: auto; background: var(--panel); white-space: pre-wrap; }
+#log { max-block-size: 24rem; overflow-wrap: anywhere; }
+#message { margin-block: .75rem; white-space: pre-line; }
+#message.error { color: light-dark(#a52518, #ffaba0); }
+footer { padding-top: .75rem; border-top: 1px solid var(--border); }
+[hidden] { display: none !important; }

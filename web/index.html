@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fb2cng — Convert an FB2 book</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="app-heading">
+      <h1>fb2cng</h1>
+      <p class="app-version">Version <code><!-- FBC_BUILD --></code></p>
+    </div>
+    <div class="local-notice">
+      <strong>Conversion runs entirely in your browser</strong>
+      <p>There is no conversion server. Your books, settings, and attached files stay on this device.</p>
+    </div>
+    <nav>
+      <a href="#convert" id="convert-link" aria-current="page">Convert</a>
+      <a href="#settings" id="settings-link">Settings</a>
+    </nav>
+  </header>
+  <main>
+    <section id="convert">
+      <h2>Convert</h2>
+      <form id="convert-form">
+        <label class="dropzone" id="dropzone">
+          Choose or drop an FB2 file or a ZIP containing one FB2 book
+          <input id="book" type="file" accept=".fb2,.zip" required>
+          <span id="book-name"></span>
+        </label>
+        <div class="fields">
+          <label>Output format <select id="format"></select></label>
+          <label>Preset <select id="preset"></select></label>
+        </div>
+        <details>
+          <summary>Custom stylesheet, cover, and other assets</summary>
+          <p>Choose files referenced in your configuration or book. Select a folder if a stylesheet needs relative paths to fonts or images.</p>
+          <label>Attach files <input id="assets" type="file" multiple></label>
+          <label>Attach folder <input id="asset-folder" type="file" webkitdirectory multiple></label>
+          <button id="clear-assets" type="button">Clear attachments</button>
+        </details>
+        <details>
+          <summary>Diagnostics</summary>
+          <label>Log level
+            <select id="log-level">
+              <option value="error">Errors only</option>
+              <option value="warn" selected>Warnings and errors</option>
+              <option value="info">Info</option>
+              <option value="debug">Debug</option>
+            </select>
+          </label>
+          <label class="checkbox"><input id="debug-report" type="checkbox"> Create a debug report</label>
+          <p>The report includes a debug log, configuration, and available conversion files, which may contain book content.
+            You can download the ZIP after the conversion finishes or fails.</p>
+        </details>
+        <button type="submit" id="convert-button" disabled>Convert</button>
+        <a id="download" class="button" hidden>Download again</a>
+        <a id="download-report" class="button" download="fb2cng-report.zip" hidden>Download debug report</a>
+      </form>
+    </section>
+    <section id="settings" hidden>
+      <h2>Settings</h2>
+      <div class="fields">
+        <label>Preset <select id="edit-preset"></select></label>
+        <label>Name <input id="preset-name" maxlength="100"></label>
+        <label>Output format <select id="preset-format"></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" id="new-preset">New</button>
+        <button type="button" id="duplicate-preset">Duplicate</button>
+        <button type="button" id="save-preset">Save</button>
+        <button type="button" id="default-preset">Use by default</button>
+        <button type="button" id="delete-preset">Delete</button>
+      </div>
+      <div class="fields">
+        <label>Search settings <input id="search" type="search"></label>
+        <label class="checkbox"><input id="changed-only" type="checkbox"> Changed only</label>
+      </div>
+      <div id="options"></div>
+      <details id="yaml-editor">
+        <summary>YAML overrides</summary>
+        <label for="yaml">Edit the same configuration you would pass to <code>fbc -c</code>.</label>
+        <textarea id="yaml" rows="12" spellcheck="false"></textarea>
+        <div class="actions">
+          <label>Import YAML <input id="import" type="file" accept=".yaml,.yml,text/yaml"></label>
+          <button type="button" id="export">Export YAML</button>
+          <button type="button" id="preview">Show effective YAML</button>
+        </div>
+        <pre id="effective" hidden></pre>
+      </details>
+    </section>
+    <div id="message" role="status" aria-live="polite"></div>
+    <button type="button" id="cancel-button" hidden>Cancel</button>
+    <details id="conversion-log" hidden>
+      <summary>Conversion log</summary>
+      <pre id="log"></pre>
+    </details>
+  </main>
+  <footer>
+    <a href="https://github.com/rupor-github/fb2cng">Source and documentation</a> ·
+    <a href="./LICENSE">License</a> · <a href="./licenses.txt">Third-party notices</a>
+  </footer>
+</body>
+</html>

@@ -208,18 +208,24 @@ func unmarshalConfig(data []byte, cfg *Config, process bool) (*Config, error) {
 		return nil, fmt.Errorf("failed to decode configuration data: %w", err)
 	}
 	if process {
-		// sanitize and validate what has been loaded
-		if err := gencfg.Sanitize(cfg); err != nil {
-			return nil, fmt.Errorf("failed to sanitize configuration: %w", err)
-		}
-		if err := gencfg.Validate(cfg); err != nil {
-			return nil, fmt.Errorf("failed to validate configuration: %w", err)
-		}
-		if _, err := cfg.Document.PDF.PageFramePoints(cfg.Document.Images.Screen); err != nil {
-			return nil, fmt.Errorf("failed to validate configuration: %w", err)
+		if err := validateConfig(cfg); err != nil {
+			return nil, err
 		}
 	}
 	return cfg, nil
+}
+
+func validateConfig(cfg *Config) error {
+	if err := gencfg.Sanitize(cfg); err != nil {
+		return fmt.Errorf("failed to sanitize configuration: %w", err)
+	}
+	if err := gencfg.Validate(cfg); err != nil {
+		return fmt.Errorf("failed to validate configuration: %w", err)
+	}
+	if _, err := cfg.Document.PDF.PageFramePoints(cfg.Document.Images.Screen); err != nil {
+		return fmt.Errorf("failed to validate configuration: %w", err)
+	}
+	return nil
 }
 
 // LoadConfiguration reads the configuration from the file at the given path,

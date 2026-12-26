@@ -78,7 +78,7 @@ func Run(ctx context.Context, cmd *cli.Command) (err error) {
 		}
 	}
 	if outputFile == "" && cmd.Args().Len() > 2 {
-		log.Warn("Mailformed command line, too many destinations", zap.Strings("ignoring", cmd.Args().Slice()[2:]))
+		log.Warn("Malformed command line, too many destinations", zap.Strings("ignoring", cmd.Args().Slice()[2:]))
 	}
 
 	format, err := common.ParseOutputFmt(cmd.String("to"))
@@ -95,52 +95,8 @@ func Run(ctx context.Context, cmd *cli.Command) (err error) {
 		log.Warn("Ignoring --no-cover for Kindle output: a cover is required", zap.Stringer("format", format))
 	}
 
-	// Amazon formats must always have valid cover page
-	if format.IsKindle() {
-		env.Cfg.Document.Images.Cover.Generate = true
-		if env.Cfg.Document.Images.Cover.Resize == common.ImageResizeModeNone {
-			env.Cfg.Document.Images.Cover.Resize = common.ImageResizeModeKeepAR
-		}
-		env.Cfg.Document.Images.Cover.Generate = true
-	}
-
-	if env.Cfg.Document.Images.Cover.Generate && !env.NoCover {
-		switch {
-		case env.Cfg.Document.Images.Cover.DefaultImagePath != "":
-			data, err := os.ReadFile(env.Cfg.Document.Images.Cover.DefaultImagePath)
-			if err != nil {
-				return fmt.Errorf("unable to read default cover image from %q: %w", env.Cfg.Document.Images.Cover.DefaultImagePath, err)
-			}
-			env.DefaultCover = data
-		case format == common.OutputFmtPdf:
-			// Keep the source artwork so PDF image preparation can choose vectors or
-			// configuration-requested rasterization without changing logical sizing.
-			env.DefaultCover = defaultCoverSVG
-		default:
-			img, err := imgutil.RasterizeSVGToImage(defaultCoverSVG,
-				env.Cfg.Document.Images.Screen.Width, env.Cfg.Document.Images.Screen.Height, 0)
-			if err != nil {
-				return fmt.Errorf("unable to rasterize embedded default cover svg: %w", err)
-			}
-			density := imgutil.JPEGDensityFromDPI(env.Cfg.Document.Images.Screen.DPI)
-			jpegData, err := imgutil.EncodeJPEGWithDPI(img, env.Cfg.Document.Images.JPEGQuality, imgutil.DpiPxPerInch, density, density)
-			if err != nil {
-				return fmt.Errorf("unable to encode embedded default cover jpeg: %w", err)
-			}
-			env.DefaultCover = jpegData
-		}
-	}
-
-	env.DefaultStyle = defaultStylesheet
-	if env.Cfg.Document.StylesheetPath != "" {
-		data, err := os.ReadFile(env.Cfg.Document.StylesheetPath)
-		if err != nil {
-			return fmt.Errorf("unable to read style css from %q: %w", env.Cfg.Document.StylesheetPath, err)
-		}
-		env.DefaultStyle = data
-		log.Debug("Using user stylesheet", zap.String("path", env.Cfg.Document.StylesheetPath), zap.Int("bytes", len(data)))
-	} else {
-		log.Debug("Using embedded default stylesheet", zap.Int("bytes", len(env.DefaultStyle)))
+	if err := prepareBookAssets(env, format, log); err != nil {
+		return err
 	}
 
 	env.NoDirs, env.Overwrite = cmd.Bool("nodirs"), cmd.Bool("overwrite")
@@ -183,9 +139,58 @@ func Run(ctx context.Context, cmd *cli.Command) (err error) {
 	}(time.Now())
 
 	if outputFile != "" {
-		return processOutputFile(ctx, src, outputFile, format, log)
+		return processSingleBook(ctx, src, dst, format, processBookOptions{OutputFile: outputFile}, log)
 	}
 	return process(ctx, src, dst, format, log)
+}
+
+func prepareBookAssets(env *state.LocalEnv, format common.OutputFmt, log *zap.Logger) error {
+	doc := &env.Cfg.Document
+	cover := &doc.Images.Cover
+	if format.IsKindle() {
+		cover.Generate = true
+		if cover.Resize == common.ImageResizeModeNone {
+			cover.Resize = common.ImageResizeModeKeepAR
+		}
+	}
+
+	if cover.Generate && !env.NoCover {
+		switch {
+		case cover.DefaultImagePath != "":
+			data, err := os.ReadFile(cover.DefaultImagePath)
+			if err != nil {
+				return fmt.Errorf("unable to read default cover image from %q: %w", cover.DefaultImagePath, err)
+			}
+			env.DefaultCover = data
+		case format == common.OutputFmtPdf:
+			// Keep the source artwork for PDF's vector or raster image preparation.
+			env.DefaultCover = defaultCoverSVG
+		default:
+			screen := doc.Images.Screen
+			img, err := imgutil.RasterizeSVGToImage(defaultCoverSVG, screen.Width, screen.Height, 0)
+			if err != nil {
+				return fmt.Errorf("unable to rasterize embedded default cover svg: %w", err)
+			}
+			density := imgutil.JPEGDensityFromDPI(screen.DPI)
+			env.DefaultCover, err = imgutil.EncodeJPEGWithDPI(img, doc.Images.JPEGQuality, imgutil.DpiPxPerInch, density, density)
+			if err != nil {
+				return fmt.Errorf("unable to encode embedded default cover jpeg: %w", err)
+			}
+		}
+	}
+
+	env.DefaultStyle = defaultStylesheet
+	if doc.StylesheetPath != "" {
+		data, err := os.ReadFile(doc.StylesheetPath)
+		if err != nil {
+			return fmt.Errorf("unable to read style css from %q: %w", doc.StylesheetPath, err)
+		}
+		env.DefaultStyle = data
+		log.Debug("Using user stylesheet", zap.String("path", doc.StylesheetPath), zap.Int("bytes", len(data)))
+	} else {
+		log.Debug("Using embedded default stylesheet", zap.Int("bytes", len(env.DefaultStyle)))
+	}
+	return nil
 }
 
 func configureCompression(cmd *cli.Command, format common.OutputFmt, cfg *config.DocumentConfig, log *zap.Logger) error {
@@ -297,7 +302,10 @@ func process(ctx context.Context, src, dst string, format common.OutputFmt, log 
 	return nil
 }
 
-func processOutputFile(ctx context.Context, src, outputFile string, format common.OutputFmt, log *zap.Logger) error {
+func processSingleBook(ctx context.Context, src, dst string, format common.OutputFmt, opts processBookOptions, log *zap.Logger) error {
+	if opts.OutputFile != "" {
+		dst = filepath.Dir(opts.OutputFile)
+	}
 	var head, tail string
 	for head = src; len(head) != 0; head, tail = filepath.Split(head) {
 		if err := ctx.Err(); err != nil {
@@ -328,7 +336,7 @@ func processOutputFile(ctx context.Context, src, outputFile string, format commo
 		}
 		if archiveFile {
 			tail = strings.TrimPrefix(strings.TrimPrefix(src, head), string(filepath.Separator))
-			if err := processSingleBookArchiveOutputFile(ctx, head, tail, outputFile, format, log); err != nil {
+			if err := processSingleBookArchive(ctx, head, tail, dst, format, opts, log); err != nil {
 				return fmt.Errorf("unable to process archive: %w", err)
 			}
 			return nil
@@ -348,9 +356,9 @@ func processOutputFile(ctx context.Context, src, outputFile string, format commo
 				ctx,
 				selectReader(file, enc),
 				filepath.Base(head),
-				filepath.Dir(outputFile),
+				dst,
 				format,
-				processBookOptions{OutputFile: outputFile},
+				opts,
 				log,
 			); err != nil {
 				return fmt.Errorf("unable to process file %q: %w", head, err)
@@ -362,12 +370,13 @@ func processOutputFile(ctx context.Context, src, outputFile string, format commo
 	return fmt.Errorf("input source was not found (%s)", src)
 }
 
-func processSingleBookArchiveOutputFile(
+func processSingleBookArchive(
 	ctx context.Context,
 	archivePath string,
 	pathInArchive string,
-	outputFile string,
+	dst string,
 	format common.OutputFmt,
+	opts processBookOptions,
 	log *zap.Logger,
 ) error {
 	var matches []string
@@ -390,7 +399,7 @@ func processSingleBookArchiveOutputFile(
 		return fmt.Errorf("no FB2 books found in archive path %q", pathInArchive)
 	}
 	if len(matches) > 1 {
-		return fmt.Errorf("--output-file requires archive SOURCE to resolve to one FB2 book, found %d", len(matches))
+		return fmt.Errorf("single-book conversion requires archive SOURCE to resolve to one FB2 book, found %d", len(matches))
 	}
 
 	r, err := zip.OpenReader(archivePath)
@@ -417,9 +426,9 @@ func processSingleBookArchiveOutputFile(
 			ctx,
 			selectReader(reader, enc),
 			f.FileHeader.Name,
-			filepath.Dir(outputFile),
+			dst,
 			format,
-			processBookOptions{OutputFile: outputFile},
+			opts,
 			log,
 		)
 		if closeErr := reader.Close(); closeErr != nil {
