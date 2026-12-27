@@ -47,7 +47,10 @@ summary { cursor: pointer; }
 .option button { margin: .25rem .5rem .1rem 0; }
 .option-editor-header { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; margin-bottom: .3rem; }
 .option-editor-header button { font-size: .875rem; margin: 0; padding: .1rem .45rem; }
-.option > textarea { max-block-size: 70vh; resize: vertical; }
+.option-editor > textarea, .option-editor > .cm-editor { max-block-size: 70vh; resize: vertical; }
+.option-editor > .cm-editor { min-block-size: min(13rem, 70vh); border: 1px solid var(--border); border-radius: .25rem; overflow: hidden; }
+.option-editor .cm-scroller { font-family: ui-monospace, monospace; }
+.option-editor > .cm-editor.cm-focused { outline: 2px solid var(--accent); outline-offset: 1px; }
 .option-description, .option-help { font-size: .925rem; margin: .35rem 0 0; overflow-wrap: anywhere; }
 .option-description p { margin: 0; }
 .section-description { font-size: .925rem; padding: .55rem .85rem; margin: .4rem 0 .55rem; background: var(--panel); overflow-wrap: anywhere; }

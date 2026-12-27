@@ -10,6 +10,7 @@ const storageKey = 'fb2cng.web.presets.v1';
 const builtIn = { id: '', name: 'Defaults', format: 'epub3', yaml: '' };
 const $ = id => document.getElementById(id);
 const expandedEditors = new Set();
+const templateEditors = new Map();
 let presets = [];
 let defaultID = '';
 let editorID = '';
@@ -104,8 +105,8 @@ function updateField(field, control, reset) {
     $('yaml').value = tree.toString({ lineWidth: 0 });
     $('effective').hidden = true;
     const changed = tree.hasIn(field.key);
-    if (!reset && control.type === 'textarea' && (changed || !$('changed-only').checked)) {
-      // Keep the editor and its buttons in place when an edit is committed on blur.
+    if (!reset && control.type === 'textarea' && (changed || !$('changed-only').checked || templateEditors.has(control))) {
+      // Keep the editor in place while editing, including when the value returns to its default.
       const row = control.closest('.option');
       row.classList.toggle('changed', changed);
       row.querySelector('.option-reset').hidden = !changed;
@@ -118,24 +119,59 @@ function updateField(field, control, reset) {
   }
 }
 
-function buildEditorHeader(key, label, editor) {
+function buildEditor(field, label, editor) {
+  const key = field.key.join('.');
+  const isTemplate = field.key.at(-1).endsWith('_template');
+  const container = document.createElement('div');
+  container.className = 'option-editor';
+  container.id = `${editor.id}-body`;
+  container.append(editor);
+  label.id = `${editor.id}-label`;
+
   const header = document.createElement('div');
   header.className = 'option-editor-header';
   const toggle = document.createElement('button');
   toggle.type = 'button';
-  toggle.setAttribute('aria-controls', editor.id);
+  toggle.setAttribute('aria-controls', container.id);
+  let generation = 0;
 
   function resize() {
     editor.rows = expandedEditors.has(key) ? Math.max(8, editor.value.split('\n').length) : 3;
   }
 
-  function showExpansion() {
+  async function showExpansion() {
+    const current = ++generation;
     const expanded = expandedEditors.has(key);
     toggle.textContent = expanded ? 'Collapse editor' : 'Expand editor';
     toggle.setAttribute('aria-label', `${toggle.textContent} for ${label.textContent}`);
     toggle.setAttribute('aria-expanded', String(expanded));
     editor.style.height = '';
     resize();
+    if (!isTemplate) return;
+
+    if (!expanded) {
+      templateEditors.get(editor)?.destroy();
+      templateEditors.delete(editor);
+      editor.hidden = false;
+      return;
+    }
+
+    try {
+      const { mountTemplateEditor } = await import('./template-editor.js');
+      if (current !== generation || !editor.isConnected) return;
+      const focused = document.activeElement === editor;
+      const view = mountTemplateEditor(container, label.id, editor, value => {
+        editor.value = value;
+        updateField(field, editor, false);
+      });
+      templateEditors.set(editor, view);
+      editor.hidden = true;
+      if (focused) view.focus();
+    } catch {
+      if (current === generation && editor.isConnected) {
+        message('Syntax highlighting is unavailable. You can still edit the template.', true);
+      }
+    }
   }
 
   toggle.addEventListener('click', () => {
@@ -143,10 +179,24 @@ function buildEditorHeader(key, label, editor) {
     else expandedEditors.add(key);
     showExpansion();
   });
+  label.addEventListener('click', event => {
+    const view = templateEditors.get(editor);
+    if (!view) return;
+    event.preventDefault();
+    view.focus();
+  });
+  container.addEventListener('focusout', event => {
+    if (!container.contains(event.relatedTarget) && templateEditors.has(editor) && $('changed-only').checked &&
+        !container.closest('.option')?.classList.contains('changed')) {
+      queueMicrotask(() => {
+        if (editor.isConnected) renderOptions();
+      });
+    }
+  });
   editor.addEventListener('input', resize);
   showExpansion();
   header.append(label, toggle);
-  return header;
+  return [header, container];
 }
 
 function buildControl(field, tree, helpOpen) {
@@ -166,7 +216,8 @@ function buildControl(field, tree, helpOpen) {
       invalid.disabled = true;
       control.prepend(invalid);
     }
-  } else if (Array.isArray(field.value) || typeof field.value === 'string' && field.value.includes('\n')) {
+  } else if (Array.isArray(field.value) ||
+      typeof field.value === 'string' && (field.value.includes('\n') || field.key.at(-1).endsWith('_template'))) {
     control = document.createElement('textarea');
     control.value = changed ? settingText(existing) : Array.isArray(field.value) ? stringify(field.value).trim() : field.value;
     control.spellcheck = false;
@@ -194,7 +245,7 @@ function buildControl(field, tree, helpOpen) {
     inline.append(label, control);
     row.append(inline);
   } else if (control.type === 'textarea') {
-    row.append(buildEditorHeader(field.key.join('.'), label, control), control);
+    row.append(...buildEditor(field, label, control));
   } else {
     row.append(label, control);
   }
@@ -235,6 +286,8 @@ function renderOptions() {
   const container = $('options');
   const openGroups = new Set([...container.querySelectorAll('[data-group][open]')].map(detail => detail.dataset.group));
   const openHelp = new Set([...container.querySelectorAll('[data-help][open]')].map(detail => detail.dataset.help));
+  for (const view of templateEditors.values()) view.destroy();
+  templateEditors.clear();
   container.replaceChildren();
   let tree;
   try {

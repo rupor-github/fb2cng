@@ -6,11 +6,18 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "esbuild app.js worker.js --external:./wasm_exec.js --bundle --format=esm --target=es2022 --minify --outdir=../build/site/fb2cng"
+    "build": "esbuild app.js worker.js template-editor.js --external:./wasm_exec.js --external:./template-editor.js --bundle --format=esm --target=es2022 --minify --outdir=../build/site/fb2cng"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@shikijs/langs": "4.8.2",
+    "@shikijs/themes": "4.8.2",
     "@zenfs/core": "3.0.1",
+    "codemirror-shiki": "0.3.0",
     "markdown-it": "15.2.1",
+    "shiki": "4.8.2",
     "yaml": "2.9.1"
   },
   "devDependencies": {
