@@ -11,6 +11,14 @@
 </tr>
 </table>
 
+### Browser converter
+
+[Convert an FB2 book in your browser](https://rupor-github.github.io/fb2cng/)
+without installing anything. Choose an FB2 file or a ZIP containing one FB2 book,
+select an output format, and download the converted book. Conversion runs
+entirely in your browser using WebAssembly; your books, settings, and attachments
+stay on your device.
+
 ### Supported output formats
 
 | Format | Essential features |
