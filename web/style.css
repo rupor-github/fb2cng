@@ -11,7 +11,16 @@ a { color: var(--accent); }
 .app-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; margin-bottom: .75rem; }
 .app-heading h1, .app-version { margin: 0; }
 .app-version { font-size: .9rem; padding: .2rem .55rem; border: 1px solid var(--border); border-radius: .35rem; overflow-wrap: anywhere; }
-.local-notice { padding: .65rem .85rem; margin-bottom: .6rem; border-inline-start: .25rem solid var(--accent); background: var(--panel); }
+.local-notice {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .65rem .85rem;
+  margin-bottom: .6rem;
+  border-inline-start: .25rem solid var(--accent);
+  background: var(--panel);
+}
+.local-notice img { width: clamp(3.75rem, 16vw, 5.625rem); height: auto; flex: none; }
 .local-notice strong { color: var(--accent); font-size: 1.1rem; }
 .local-notice p { margin: .15rem 0 0; }
 nav { display: flex; gap: 1.25rem; padding-block: .5rem; border-bottom: 1px solid var(--border); }

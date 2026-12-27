@@ -99,7 +99,7 @@ tasks:
           writeFileSync(`${site}/index.html`, page);
         ' '{{.SITE}}' '{{.FBC}}'
       - npm --prefix web run build
-      - cp web/style.css LICENSE '{{.SITE}}/'
+      - cp web/style.css docs/fb2cng.svg LICENSE '{{.SITE}}/'
       - cp "$(go env GOROOT)/LICENSE" '{{.SITE}}/go-LICENSE'
       - |
         find web/node_modules -iname 'license*' -o -iname 'copying*' |
