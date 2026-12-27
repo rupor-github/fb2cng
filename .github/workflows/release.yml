@@ -1,7 +1,7 @@
 name: fb2 converter next generation release
 
 on:
-  create:
+  push:
     tags:
       - "v*.*.*"
 
@@ -11,6 +11,7 @@ permissions:
 jobs:
 
   build:
+    if: github.event.created
     runs-on: ubuntu-latest
     steps:
 
@@ -33,7 +34,6 @@ jobs:
 
       - name: Upload release
         uses: softprops/action-gh-release@v3
-        if: github.ref_type == 'tag'
         with:
           # prerelease: true
           generate_release_notes: true

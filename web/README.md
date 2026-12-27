@@ -116,6 +116,14 @@ editor. Check both a valid single-book ZIP and rejection of a multi-book ZIP.
 
 ## Pages
 
-In repository Settings → Pages, select **GitHub Actions**. The manual
-**Browser converter** workflow builds the same static files; it deploys only
-when run from the repository's default branch.
+In repository **Settings → Pages**, set the publishing source to
+**GitHub Actions**. In **Settings → Environments → github-pages**, add a
+**Tag** rule for `v*` under **Selected branches and tags**. The workflows
+still filter for `v*.*.*`. Keep the default branch allowed if you want to
+deploy from a manual run.
+
+Push a new `v*.*.*` tag on a release commit that contains both workflow files.
+The release workflow publishes the native packages, and the **Browser
+converter** workflow builds and deploys Pages from the same tag. You can also
+run **Browser converter** manually; a manual run deploys only from the
+default branch.
