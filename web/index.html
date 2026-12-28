@@ -40,6 +40,7 @@
         </div>
         <details>
           <summary>Custom stylesheet, cover, and other assets</summary>
+          <p>Saved attachments from your preset are used automatically. Files picked here are temporary and override saved files at the same path.</p>
           <p>Choose files referenced in your configuration or book. Select a folder if a stylesheet needs relative paths to fonts or images.</p>
           <label>Attach files <input id="assets" type="file" multiple></label>
           <label>Attach folder <input id="asset-folder" type="file" webkitdirectory multiple></label>
@@ -78,6 +79,19 @@
         <button type="button" id="default-preset">Use by default</button>
         <button type="button" id="delete-preset">Delete</button>
       </div>
+      <details id="preset-attachments">
+        <summary>Saved attachments</summary>
+        <div id="saved-attachment-controls" hidden>
+          <p>These files stay in this browser and are used whenever you convert with this preset. Use the paths below in your settings.</p>
+          <p>Replace a file or folder to update it without changing its saved path. Adding a file at an existing path replaces that file.</p>
+          <div class="fields">
+            <label>Add files <input type="file" multiple></label>
+            <label>Add folder <input type="file" webkitdirectory></label>
+          </div>
+        </div>
+        <p id="saved-attachment-status" role="status"></p>
+        <ul id="saved-attachment-list" class="attachment-files"></ul>
+      </details>
       <div class="fields">
         <label>Search settings <input id="search" type="search"></label>
         <label class="checkbox"><input id="changed-only" type="checkbox"> Changed only</label>
@@ -85,14 +99,17 @@
       <div id="options"></div>
       <details id="yaml-editor">
         <summary>YAML overrides</summary>
-        <label for="yaml">Edit the same configuration you would pass to <code>fbc -c</code>.</label>
-        <textarea id="yaml" rows="12" spellcheck="false"></textarea>
+        <label for="yaml" id="yaml-label">Edit the same configuration you would pass to <code>fbc -c</code>.</label>
+        <div id="yaml-input" class="option-editor">
+          <textarea id="yaml" rows="12" spellcheck="false"></textarea>
+        </div>
         <div class="actions">
           <label>Import YAML <input id="import" type="file" accept=".yaml,.yml,text/yaml"></label>
           <button type="button" id="export">Export YAML</button>
           <button type="button" id="preview">Show effective YAML</button>
         </div>
-        <pre id="effective" hidden></pre>
+        <p>YAML exports include the settings only. Keep a separate copy of your attachment files.</p>
+        <div id="effective" hidden></div>
       </details>
     </section>
     <div id="message" role="status" aria-live="polite"></div>

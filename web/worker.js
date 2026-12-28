@@ -1,4 +1,5 @@
 import { configure, fs, InMemory, vfs } from '@zenfs/core';
+import { localPath, mergeAssets, presetAssets } from './assets.js';
 import { describeSettings, get, readYAML } from './settings.js';
 
 const job = '/job';
@@ -67,14 +68,6 @@ async function init() {
   });
 }
 
-function localPath(filename) {
-  const parts = filename.replaceAll('\\', '/').split('/');
-  if (parts.some(part => !part || part === '.' || part === '..')) {
-    throw new Error(`Invalid file path: ${filename}`);
-  }
-  return parts.join('/');
-}
-
 async function copyFile(file, path) {
   fs.mkdirSync(path.slice(0, path.lastIndexOf('/')), { recursive: true });
   fs.writeFileSync(path, new Uint8Array(await file.arrayBuffer()));
@@ -86,14 +79,19 @@ async function run(request) {
     fs.mkdirSync(files, { recursive: true });
     fs.mkdirSync(output);
     fs.mkdirSync(`${job}/tmp`);
+    let saved = [];
+    let attachmentNotice;
+    if (request.presetID) {
+      try {
+        saved = await presetAssets(request.presetID);
+      } catch (error) {
+        attachmentNotice = `Saved attachments could not be loaded: ${error.message}`;
+      }
+    }
     const attachments = new Map();
-    const selected = new Set();
-    for (const file of request.assets) {
-      const name = localPath(file.webkitRelativePath || file.name);
-      if (selected.has(name)) throw new Error(`More than one selected file has path ${name}.`);
-      selected.add(name);
-      await copyFile(file, `${files}/${name}`);
-      attachments.set(name, `${files}/${name}`);
+    for (const { path, file } of mergeAssets(saved, request.assets)) {
+      await copyFile(file, `${files}/${path}`);
+      attachments.set(path, `${files}/${path}`);
     }
     const assetPaths = new Map();
     const overrides = readYAML(request.yaml).toJS();
@@ -123,6 +121,7 @@ async function run(request) {
       source, format: request.format, destination: output,
       logLevel: request.logLevel, reportPath: request.debugReport ? `${job}/debug-report.zip` : '',
     }, resolve));
+    if (attachmentNotice) result.notices = [attachmentNotice, result.notices].filter(Boolean).join('\n');
     if (result.reportPath) {
       try {
         result.report = new Blob([fs.readFileSync(result.reportPath)], { type: 'application/zip' });

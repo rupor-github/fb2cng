@@ -32,7 +32,8 @@ document:
   # Replace the built-in stylesheet with a custom CSS file.
   #
   # Leave this empty to use the built-in stylesheet. TXT and Markdown ignore
-  # visual stylesheets. In the browser, attach the CSS and any files it references.
+  # visual stylesheets. In the browser, add the CSS and its dependencies to
+  # the preset's **Saved attachments**, or attach them temporarily under Convert.
   stylesheet_path: "" # @web: {asset: true}
 
   # Build the output filename from the book's metadata.
@@ -617,8 +618,8 @@ document:
     #
     # - `""`: leave that position empty.
     # - `builtin`: use the built-in decoration.
-    # - `File path`: use a custom image. In the browser, attach the image on
-    #   the Convert tab.
+    # - `File path`: use a custom image. In the browser, save it with the
+    #   preset or attach it temporarily under Convert.
     #
     # Vignettes do not apply to subtitles, TXT, or Markdown.
 

@@ -21,11 +21,18 @@ document:
     placement: before
 ```
 
-Use **Show effective YAML** to check the merged configuration. Under Convert,
-attach any stylesheet, cover, or vignette the config refers to. Select a
-folder if a stylesheet references other local files by relative path.
-Presets remain in this browser; use **Export YAML** to reuse the overrides in
-the CLI. Pick the output format separately when running the CLI.
+Use **Show effective YAML** to check the merged configuration. Under Settings,
+save a preset and then open its **Saved attachments** to add any stylesheet,
+cover, or vignette the configuration refers to. Use the listed paths in the
+settings. Add a folder if a stylesheet uses relative paths to fonts or images.
+**Replace** keeps a file's saved path; **Replace folder** updates the entire
+folder under its original path. The browser uses these files automatically,
+including after reload. Files attached under Convert are temporary and take
+precedence at matching paths.
+
+Presets and their attachments remain in this browser. **Export YAML** exports
+only the settings for reuse in the CLI, where you pick the format separately.
+Clearing this site's browser data removes both presets and saved attachments.
 
 The browser downloads one file per converted book. Imported requests for AZW3 APNX files
 are disabled; Markdown external images become placeholders. Select embedded

@@ -2,6 +2,7 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { Compartment } from '@codemirror/state';
 import { EditorView, keymap, ViewPlugin } from '@codemirror/view';
 import goTemplate from '@shikijs/langs/go-template';
+import yaml from '@shikijs/langs/yaml';
 import dark from '@shikijs/themes/github-dark';
 import light from '@shikijs/themes/github-light';
 import shiki, { synchronousHighlightEffect } from 'codemirror-shiki';
@@ -9,7 +10,7 @@ import { createHighlighterCore } from 'shiki/core';
 import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
 // Shiki's Go template grammar covers the contents of actions. Keep surrounding text plain.
-const language = {
+const templateLanguage = {
   name: 'fb2cng-template',
   scopeName: 'text.fb2cng-template',
   patterns: [{
@@ -21,24 +22,25 @@ const language = {
   }],
 };
 const highlighter = createHighlighterCore({
-  langs: [goTemplate, language],
+  langs: [goTemplate, templateLanguage, yaml],
   themes: [light, dark],
   engine: createJavaScriptRegexEngine(),
 });
-await highlighter;
+const renderer = await highlighter;
 
 const darkMode = matchMedia('(prefers-color-scheme: dark)');
 
-function appearance() {
+function appearance(language) {
   const theme = darkMode.matches ? dark : light;
   return [
     EditorView.theme({ '&': { backgroundColor: theme.colors['editor.background'], color: theme.colors['editor.foreground'] } },
       { dark: darkMode.matches }),
-    shiki({ highlighter, language: language.name, theme: theme.name }),
+    shiki({ highlighter, language, theme: theme.name }),
   ];
 }
 
-export function mountTemplateEditor(parent, labelId, textarea, onChange) {
+export function mountCodeEditor(parent, labelId, textarea, language, onChange) {
+  const grammar = language === 'go-template' ? templateLanguage.name : language;
   const theme = new Compartment();
   return new EditorView({
     parent,
@@ -49,10 +51,10 @@ export function mountTemplateEditor(parent, labelId, textarea, onChange) {
       keymap.of([...defaultKeymap, ...historyKeymap]),
       EditorView.lineWrapping,
       EditorView.contentAttributes.of({ 'aria-labelledby': labelId, spellcheck: 'false', autocapitalize: 'off' }),
-      theme.of(appearance()),
+      theme.of(appearance(grammar)),
       ViewPlugin.define(view => {
         const update = () => view.dispatch({
-          effects: [theme.reconfigure(appearance()), synchronousHighlightEffect.of(null)],
+          effects: [theme.reconfigure(appearance(grammar)), synchronousHighlightEffect.of(null)],
         });
         darkMode.addEventListener('change', update);
         return { destroy: () => darkMode.removeEventListener('change', update) };
@@ -62,4 +64,8 @@ export function mountTemplateEditor(parent, labelId, textarea, onChange) {
       }),
     ],
   });
+}
+
+export function highlightYAML(source) {
+  return renderer.codeToHtml(source, { lang: 'yaml', themes: { light: light.name, dark: dark.name } });
 }

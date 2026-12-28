@@ -1,6 +1,28 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { describeSettings } from './settings.js';
+import { browserYAML, describeSettings, formatSettingsYAML, readYAML } from './settings.js';
+
+test('formats multiline templates consistently in overrides and effective YAML', () => {
+  const output = '{{- $name := "A" -}}\n{{ printf "%s" $name }}';
+  const label = '  {{ .Title }}\n\n  {{ .Format }}\n\n';
+  const source = `document: {output_name_template: ${JSON.stringify(output)}, footnotes: {label_template: ${JSON.stringify(label)}}}\n`;
+  const formatted = browserYAML(source).yaml;
+
+  assert.match(formatted, /output_name_template: \|-\n/);
+  assert.match(formatted, /label_template: \|2\+\n/);
+  assert.deepEqual(readYAML(formatted).toJS(), readYAML(source).toJS());
+  assert.equal(formatSettingsYAML(readYAML(formatted)), formatted);
+});
+
+test('template formatting preserves trailing whitespace and characters that need YAML escapes', () => {
+  const values = ['{{ .Title }}  \n\n{{ .Format }}\n', 'line one\n  ', 'line one\r\nline two\n', 'line\n\u0001'];
+  for (const value of values) {
+    const tree = readYAML('');
+    const key = ['document', 'output_name_template'];
+    tree.setIn(key, value);
+    assert.equal(readYAML(formatSettingsYAML(tree)).getIn(key), value);
+  }
+});
 
 test('uses only explicit comments to choose browser controls', () => {
   const { fields } = describeSettings(`

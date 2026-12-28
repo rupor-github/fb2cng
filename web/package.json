@@ -6,7 +6,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "build": "esbuild app.js worker.js template-editor.js --external:./wasm_exec.js --external:./template-editor.js --bundle --format=esm --target=es2022 --minify --outdir=../build/site/fb2cng"
+    "build": "esbuild app.js worker.js code-editor.js --external:./wasm_exec.js --external:./code-editor.js --bundle --format=esm --target=es2022 --minify --outdir=../build/site/fb2cng"
   },
   "dependencies": {
     "@codemirror/commands": "6.11.2",

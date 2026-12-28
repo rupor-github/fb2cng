@@ -49,8 +49,14 @@ summary { cursor: pointer; }
 .option-editor-header button { font-size: .875rem; margin: 0; padding: .1rem .45rem; }
 .option-editor > textarea, .option-editor > .cm-editor { max-block-size: 70vh; resize: vertical; }
 .option-editor > .cm-editor { min-block-size: min(13rem, 70vh); border: 1px solid var(--border); border-radius: .25rem; overflow: hidden; }
+#yaml-input > .cm-editor { min-block-size: min(19rem, 70vh); }
 .option-editor .cm-scroller { font-family: ui-monospace, monospace; }
 .option-editor > .cm-editor.cm-focused { outline: 2px solid var(--accent); outline-offset: 1px; }
+.attachment-files { list-style: none; padding-inline-start: 0; margin-block: 0; }
+.attachment-files .attachment-files { padding-inline-start: 1rem; }
+.attachment-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin-block: .4rem; }
+.attachment-row code { overflow-wrap: anywhere; }
+.attachment-row button { font-size: .875rem; padding: .1rem .45rem; }
 .option-description, .option-help { font-size: .925rem; margin: .35rem 0 0; overflow-wrap: anywhere; }
 .option-description p { margin: 0; }
 .section-description { font-size: .925rem; padding: .55rem .85rem; margin: .4rem 0 .55rem; background: var(--panel); overflow-wrap: anywhere; }
@@ -67,6 +73,10 @@ summary { cursor: pointer; }
 .option > input:not([type="checkbox"]), textarea { box-sizing: border-box; width: 100%; }
 textarea, pre { font-family: ui-monospace, monospace; }
 pre { overflow: auto; background: var(--panel); white-space: pre-wrap; }
+#effective pre { overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+  #effective .shiki, #effective .shiki span { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+}
 #log { max-block-size: 24rem; overflow-wrap: anywhere; }
 #message { margin-block: .75rem; white-space: pre-line; }
 #message.error { color: light-dark(#a52518, #ffaba0); }

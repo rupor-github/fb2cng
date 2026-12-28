@@ -1,6 +1,8 @@
 import { parse, stringify } from 'yaml';
+import { presetAssets, selectedAssets } from './assets.js';
 import { formatHelp } from './help.js';
-import { browserYAML, describeSettings, readYAML, settingText } from './settings.js';
+import { setupPresetAttachments } from './preset-attachments.js';
+import { browserYAML, describeSettings, formatSettingsYAML, readYAML, settingText } from './settings.js';
 
 const formats = [
   ['epub2', 'EPUB2'], ['epub3', 'EPUB3'], ['kepub', 'KEPUB'], ['kepub3', 'KEPUB3'],
@@ -9,11 +11,14 @@ const formats = [
 const storageKey = 'fb2cng.web.presets.v1';
 const builtIn = { id: '', name: 'Defaults', format: 'epub3', yaml: '' };
 const $ = id => document.getElementById(id);
+const showPresetAttachments = setupPresetAttachments($('preset-attachments'), id =>
+  JSON.parse(localStorage.getItem(storageKey) || '{}').presets?.some(preset => preset.id === id));
 const expandedEditors = new Set();
-const templateEditors = new Map();
+const fieldEditors = new Map();
 let presets = [];
 let defaultID = '';
 let editorID = '';
+let copyFromID = '';
 let chosenBook;
 let objectURL;
 let reportURL;
@@ -23,6 +28,7 @@ let pending;
 let defaults;
 let fields = [];
 let sections = new Map();
+let yamlEditor;
 
 function message(text = '', isError = false) {
   $('message').textContent = text;
@@ -68,15 +74,64 @@ function choosePreset(id) {
   $('format').value = preset.format;
 }
 
-function edit(preset, active = $('preset').value) {
+async function showYAMLEditor() {
+  const details = $('yaml-editor');
+  if (!details.open || yamlEditor) return;
+  try {
+    const { mountCodeEditor } = await import('./code-editor.js');
+    if (!details.open || yamlEditor) return;
+    const textarea = $('yaml');
+    const focused = document.activeElement === textarea;
+    yamlEditor = mountCodeEditor($('yaml-input'), 'yaml-label', textarea, 'yaml', value => {
+      if (textarea.value === value) return;
+      textarea.value = value;
+      textarea.dispatchEvent(new Event('input'));
+    });
+    textarea.hidden = true;
+    if (focused) yamlEditor.focus();
+  } catch {
+    // The textarea remains available if the highlighter cannot load.
+  }
+}
+
+function setOverrideYAML(value) {
+  const textarea = $('yaml');
+  textarea.value = value;
+  if (yamlEditor && yamlEditor.state.doc.toString() !== textarea.value) {
+    yamlEditor.dispatch({ changes: { from: 0, to: yamlEditor.state.doc.length, insert: textarea.value } });
+  }
+}
+
+async function showEffectiveYAML(value) {
+  const preview = $('effective');
+  const plain = document.createElement('pre');
+  plain.textContent = value;
+  preview.replaceChildren(plain);
+  preview.hidden = false;
+  try {
+    const { highlightYAML } = await import('./code-editor.js');
+    if (!preview.hidden && preview.firstChild === plain) preview.innerHTML = highlightYAML(value);
+  } catch {
+    // Keep the plain preview if syntax highlighting is unavailable.
+  }
+}
+
+function edit(preset, active = $('preset').value, copyFrom = '') {
   editorID = preset.id;
+  copyFromID = copyFrom;
   refreshPresets(active);
   $('preset-name').value = preset.name;
   $('preset-format').value = preset.format;
-  $('yaml').value = preset.yaml;
+  // Start a fresh undo history for the newly loaded preset.
+  yamlEditor?.destroy();
+  yamlEditor = undefined;
+  $('yaml').hidden = false;
+  setOverrideYAML(preset.yaml);
+  showYAMLEditor();
   $('effective').hidden = true;
   $('delete-preset').disabled = !editorID;
   $('default-preset').disabled = !editorID && !defaultID;
+  showPresetAttachments(editorID);
   renderOptions();
 }
 
@@ -102,10 +157,10 @@ function updateField(field, control, reset) {
     } else {
       tree.setIn(field.key, value);
     }
-    $('yaml').value = tree.toString({ lineWidth: 0 });
+    setOverrideYAML(formatSettingsYAML(tree));
     $('effective').hidden = true;
     const changed = tree.hasIn(field.key);
-    if (!reset && control.type === 'textarea' && (changed || !$('changed-only').checked || templateEditors.has(control))) {
+    if (!reset && control.type === 'textarea' && (changed || !$('changed-only').checked || fieldEditors.has(control))) {
       // Keep the editor in place while editing, including when the value returns to its default.
       const row = control.closest('.option');
       row.classList.toggle('changed', changed);
@@ -121,7 +176,10 @@ function updateField(field, control, reset) {
 
 function buildEditor(field, label, editor) {
   const key = field.key.join('.');
-  const isTemplate = field.key.at(-1).endsWith('_template');
+  const isList = Array.isArray(field.value);
+  let language;
+  if (isList) language = 'yaml';
+  else if (field.key.at(-1).endsWith('_template')) language = 'go-template';
   const container = document.createElement('div');
   container.className = 'option-editor';
   container.id = `${editor.id}-body`;
@@ -134,9 +192,16 @@ function buildEditor(field, label, editor) {
   toggle.type = 'button';
   toggle.setAttribute('aria-controls', container.id);
   let generation = 0;
+  let committedList;
 
   function resize() {
     editor.rows = expandedEditors.has(key) ? Math.max(8, editor.value.split('\n').length) : 3;
+  }
+
+  function commitList() {
+    if (!isList || !fieldEditors.has(editor) || editor.value === committedList) return;
+    committedList = editor.value;
+    updateField(field, editor, false);
   }
 
   async function showExpansion() {
@@ -147,29 +212,32 @@ function buildEditor(field, label, editor) {
     toggle.setAttribute('aria-expanded', String(expanded));
     editor.style.height = '';
     resize();
-    if (!isTemplate) return;
+    if (!language) return;
 
     if (!expanded) {
-      templateEditors.get(editor)?.destroy();
-      templateEditors.delete(editor);
+      commitList();
+      const view = fieldEditors.get(editor);
+      fieldEditors.delete(editor);
+      view?.destroy();
       editor.hidden = false;
       return;
     }
 
     try {
-      const { mountTemplateEditor } = await import('./template-editor.js');
+      const { mountCodeEditor } = await import('./code-editor.js');
       if (current !== generation || !editor.isConnected) return;
       const focused = document.activeElement === editor;
-      const view = mountTemplateEditor(container, label.id, editor, value => {
+      committedList = editor.value;
+      const view = mountCodeEditor(container, label.id, editor, language, value => {
         editor.value = value;
-        updateField(field, editor, false);
+        if (!isList) updateField(field, editor, false);
       });
-      templateEditors.set(editor, view);
+      fieldEditors.set(editor, view);
       editor.hidden = true;
       if (focused) view.focus();
     } catch {
       if (current === generation && editor.isConnected) {
-        message('Syntax highlighting is unavailable. You can still edit the template.', true);
+        message('Syntax highlighting is unavailable. You can still edit this setting.', true);
       }
     }
   }
@@ -180,14 +248,15 @@ function buildEditor(field, label, editor) {
     showExpansion();
   });
   label.addEventListener('click', event => {
-    const view = templateEditors.get(editor);
+    const view = fieldEditors.get(editor);
     if (!view) return;
     event.preventDefault();
     view.focus();
   });
   container.addEventListener('focusout', event => {
-    if (!container.contains(event.relatedTarget) && templateEditors.has(editor) && $('changed-only').checked &&
-        !container.closest('.option')?.classList.contains('changed')) {
+    if (container.contains(event.relatedTarget)) return;
+    commitList();
+    if (fieldEditors.has(editor) && $('changed-only').checked && !container.closest('.option')?.classList.contains('changed')) {
       queueMicrotask(() => {
         if (editor.isConnected) renderOptions();
       });
@@ -286,8 +355,10 @@ function renderOptions() {
   const container = $('options');
   const openGroups = new Set([...container.querySelectorAll('[data-group][open]')].map(detail => detail.dataset.group));
   const openHelp = new Set([...container.querySelectorAll('[data-help][open]')].map(detail => detail.dataset.help));
-  for (const view of templateEditors.values()) view.destroy();
-  templateEditors.clear();
+  for (const [control, view] of fieldEditors) {
+    fieldEditors.delete(control);
+    view.destroy();
+  }
   container.replaceChildren();
   let tree;
   try {
@@ -344,12 +415,31 @@ function action(fn) {
   };
 }
 
-function savePreset(name, source, format, id = crypto.randomUUID()) {
+async function savePreset(name, source, format, id = crypto.randomUUID(), copyFrom = '') {
   if (!name.trim()) throw new Error('Enter a preset name.');
   const { yaml, notices } = browserYAML(source);
   const preset = { id, name: name.trim(), format, yaml };
-  const others = presets.filter(item => item.id !== id);
-  updateStorage([...others, preset], defaultID);
+  let copies = [];
+  if (copyFrom) {
+    try {
+      copies = await presetAssets(copyFrom);
+    } catch (error) {
+      notices.push(`Saved attachments could not be copied: ${error.message}`);
+    }
+    if (copies.length) await presetAssets(id, () => copies);
+  }
+  try {
+    updateStorage([...presets.filter(item => item.id !== id), preset], defaultID);
+  } catch (error) {
+    if (copies.length) {
+      try {
+        await presetAssets(id, () => []);
+      } catch (cleanupError) {
+        throw new Error(`${error.message} Copied attachments could not be removed: ${cleanupError.message}`);
+      }
+    }
+    throw error;
+  }
   edit(preset, id);
   choosePreset(id);
   message(['Preset saved.', ...notices].join('\n'));
@@ -376,7 +466,7 @@ function stopWorker() {
   worker = undefined;
 }
 
-function request(yaml, format, book) {
+function request(yaml, format, presetID, book) {
   if (!defaults || pending) return;
   if (!worker) {
     worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
@@ -409,8 +499,7 @@ function request(yaml, format, book) {
         return;
       }
       if (operation === 'preview') {
-        $('effective').textContent = browserYAML(data.yaml).yaml;
-        $('effective').hidden = false;
+        showEffectiveYAML(browserYAML(data.yaml).yaml);
       } else if (data.file) {
         download(data.name, data.file);
       }
@@ -433,8 +522,8 @@ function request(yaml, format, book) {
   setBusy(true);
   message(book ? 'Loading converter and converting…' : 'Validating configuration…');
   worker.postMessage({
-    defaults, yaml, format, book,
-    assets: [...$('assets').files, ...$('asset-folder').files],
+    defaults, yaml, format, book, presetID,
+    assets: selectedAssets([...$('assets').files, ...$('asset-folder').files]),
     logLevel: $('log-level').value,
     debugReport: Boolean(book) && $('debug-report').checked,
   });
@@ -459,33 +548,55 @@ function start() {
   $('edit-preset').onchange = () => edit(presetFor($('edit-preset').value));
   $('search').oninput = $('changed-only').onchange = renderOptions;
   $('yaml').oninput = () => { $('effective').hidden = true; renderOptions(); };
+  $('yaml-editor').ontoggle = showYAMLEditor;
+  $('yaml-label').onclick = event => {
+    if (!yamlEditor) return;
+    event.preventDefault();
+    yamlEditor.focus();
+  };
   $('new-preset').onclick = () => { edit({ ...builtIn, name: '' }); $('preset-name').focus(); };
   $('duplicate-preset').onclick = () => {
-    edit({ ...builtIn, name: `${$('preset-name').value} copy`, format: $('preset-format').value, yaml: $('yaml').value });
+    edit(
+      { ...builtIn, name: `${$('preset-name').value} copy`, format: $('preset-format').value, yaml: $('yaml').value },
+      $('preset').value, editorID || copyFromID,
+    );
     $('preset-name').focus();
   };
-  $('save-preset').onclick = action(() => savePreset(
-    $('preset-name').value === 'Defaults' && !editorID ? 'Custom' : $('preset-name').value,
-    $('yaml').value, $('preset-format').value, editorID || undefined,
-  ));
+  $('save-preset').onclick = action(async () => {
+    $('save-preset').disabled = true;
+    try {
+      await savePreset(
+        $('preset-name').value === 'Defaults' && !editorID ? 'Custom' : $('preset-name').value,
+        $('yaml').value, $('preset-format').value, editorID || undefined, copyFromID,
+      );
+    } finally {
+      $('save-preset').disabled = false;
+    }
+  });
   $('default-preset').onclick = action(() => {
     updateStorage(presets, editorID);
     refreshPresets(editorID);
     choosePreset(editorID);
     message('Default preset updated.');
   });
-  $('delete-preset').onclick = action(() => {
-    if (!confirm(`Delete ${presetFor(editorID).name}?`)) return;
-    updateStorage(presets.filter(item => item.id !== editorID), defaultID === editorID ? '' : defaultID);
+  $('delete-preset').onclick = action(async () => {
+    const id = editorID;
+    if (!confirm(`Delete ${presetFor(id).name} and its saved attachments?`)) return;
+    updateStorage(presets.filter(item => item.id !== id), defaultID === id ? '' : defaultID);
     edit(presetFor(defaultID), defaultID);
     choosePreset(defaultID);
     message('Preset deleted.');
+    try {
+      await presetAssets(id, () => []);
+    } catch (error) {
+      message(`Preset deleted, but its saved attachments could not be removed: ${error.message}`, true);
+    }
   });
   $('import').onchange = action(async () => {
     const file = $('import').files[0];
     if (!file) return;
     try {
-      savePreset(file.name.replace(/\.ya?ml$/i, ''), await file.text(), $('preset-format').value);
+      await savePreset(file.name.replace(/\.ya?ml$/i, ''), await file.text(), $('preset-format').value);
     } finally {
       $('import').value = '';
     }
@@ -500,7 +611,7 @@ function start() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     message(notices.join('\n'));
   });
-  $('preview').onclick = () => request($('yaml').value, $('preset-format').value);
+  $('preview').onclick = () => request($('yaml').value, $('preset-format').value, editorID || copyFromID);
 
   $('book').onchange = () => {
     chosenBook = $('book').files[0];
@@ -524,7 +635,8 @@ function start() {
   $('clear-assets').onclick = () => { $('assets').value = ''; $('asset-folder').value = ''; };
   $('convert-form').onsubmit = event => {
     event.preventDefault();
-    if (chosenBook) request(presetFor($('preset').value).yaml, $('format').value, chosenBook);
+    const preset = presetFor($('preset').value);
+    if (chosenBook) request(preset.yaml, $('format').value, preset.id, chosenBook);
   };
   $('cancel-button').onclick = () => {
     stopWorker();

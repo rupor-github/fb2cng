@@ -1,4 +1,4 @@
-import { isMap, parseDocument, stringify } from 'yaml';
+import { isCollection, isMap, isScalar, parseDocument, Scalar, stringify, visit } from 'yaml';
 
 export function readYAML(source) {
   const tree = parseDocument(source, { intAsBigInt: true });
@@ -9,6 +9,21 @@ export function readYAML(source) {
 
 export function get(config, key) {
   return key.split('.').reduce((value, part) => value?.[part], config);
+}
+
+export function formatSettingsYAML(tree) {
+  visit(tree, {
+    Pair(_, { key, value }, parents) {
+      if (!isScalar(key) || typeof key.value !== 'string' || !key.value.endsWith('_template') ||
+          !isScalar(value) || typeof value.value !== 'string' || !value.value.includes('\n')) return;
+      value.type = Scalar.BLOCK_LITERAL;
+      // Literal strings need block style even if the input used an inline mapping.
+      for (const parent of parents) {
+        if (isCollection(parent)) parent.flow = false;
+      }
+    },
+  });
+  return tree.contents ? tree.toString({ lineWidth: 0 }) : '';
 }
 
 export function browserYAML(source) {
@@ -32,7 +47,7 @@ export function browserYAML(source) {
     const group = tree.getIn(['document', key], true);
     if (isMap(group) && group.items.length === 0) tree.deleteIn(['document', key]);
   }
-  return { yaml: tree.contents ? tree.toString({ lineWidth: 0 }) : '', notices };
+  return { yaml: formatSettingsYAML(tree), notices };
 }
 
 export function describeSettings(source) {
